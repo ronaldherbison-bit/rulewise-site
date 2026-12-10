@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Football officiating app for Apple Watch | Rulewise</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Rulewise makes an Apple Watch app that tracks the down, line of scrimmage and line to gain for football officials.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap">
+<style>
+/* Rulewise, LLC. Layout: navy masthead and hero, light reading surface below, one gold accent. */
+:root {
+  --navy: #0f1b2d; --navy-2: #17273f; --rule: #24344b;
+  --paper: #f5f7fa; --card: #ffffff; --ink: #142033; --muted: #55637a; --hair: #d9dfe8;
+  --gold: #f2a93b; --gold-ink: #8a5a08; --amber: #ffbf33;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.narrow { max-width: 720px; }
+
+/* masthead */
+.mast { background: var(--navy); color: #fff; }
+.mast .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 16px; }
+.brand { display: inline-flex; flex-direction: column; text-decoration: none; color: #fff; }
+.brand b { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: .05em; line-height: 1; }
+.brand svg { display: block; width: 100%; height: 9px; margin-top: 3px; }
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: #c8d2e0; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--gold); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* hero */
+.hero { background: var(--navy); color: #fff; border-top: 1px solid var(--rule); }
+.hero .wrap { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; padding-block: 56px 64px; }
+.hero .copy { flex: 1 1 380px; min-width: 0; }
+.eyebrow { font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-size: 17px; margin: 0 0 10px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 64px); line-height: 1; letter-spacing: .01em; margin: 0 0 18px; text-wrap: balance; }
+.hero p.lead { font-size: 20px; color: #c8d2e0; max-width: 34em; margin: 0 0 26px; }
+.pill { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 6px; padding: 9px 16px; }
+.pill + .sub { display: block; margin-top: 10px; color: #9fb0c6; font-size: 15px; }
+
+/* watch drawing */
+.watch { flex: 0 0 auto; margin: 0 auto; padding: 16px; border-radius: 66px; background: linear-gradient(145deg, #5b616a, #3a3f46 40%, #23272c); box-shadow: 0 22px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18); position: relative; }
+.watch::after { content: ""; position: absolute; right: -12px; top: 78px; width: 15px; height: 46px; border-radius: 5px; background: repeating-linear-gradient(0deg, #8a8f97 0 2px, #5b6068 2px 4px); }
+.face { width: 236px; height: 288px; border-radius: 50px; background: #000; color: #fff; padding: 26px 12px 16px; display: flex; flex-direction: column; gap: 8px; font-family: var(--body); }
+.face .top { flex: 1; display: flex; gap: 6px; }
+.face .nums { flex: 1; display: flex; flex-direction: column; }
+.face .dd { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.face .big { font-weight: 700; font-size: 48px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.face .dist { font-weight: 700; font-size: 25px; color: var(--amber); }
+.face .row { display: flex; align-items: baseline; gap: 6px; }
+.face .lbl { font-size: 13px; font-weight: 700; color: #8e8e93; }
+.face .ltg { font-size: 23px; font-weight: 700; }
+.face .lanes { width: 32px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-weight: 600; font-size: 19px; color: #666; padding-top: 2px; }
+.face .lanes small { font-size: 7px; font-weight: 700; color: #8e8e93; letter-spacing: .02em; }
+.face .lanes span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; }
+.face .lanes .on { background: #525252; color: #fff; font-weight: 700; }
+.face .btns { display: flex; gap: 5px; }
+.face .btns span { flex: 1; height: 50px; border-radius: 8px; background: #212121; display: grid; place-items: center; font-weight: 600; font-size: 20px; }
+.face .btns .go { background: #f28c29; color: #000; font-size: 32px; }
+
+/* sections */
+section { padding-block: 56px; }
+section + section { border-top: 1px solid var(--hair); }
+h2 { font-family: var(--display); font-weight: 800; font-size: 36px; line-height: 1.05; letter-spacing: .02em; margin: 0 0 8px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 23px; letter-spacing: .03em; margin: 0 0 6px; }
+.intro { color: var(--muted); max-width: 40em; margin: 0 0 28px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 36px; }
+.grid p { margin: 0; color: var(--muted); }
+.grid h3 { border-top: 3px solid var(--navy); padding-top: 12px; }
+.soon { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--hair); color: var(--muted); }
+.soon.also { margin-top: 12px; padding-top: 0; border-top: 0; }
+.soon span { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 4px; padding: 2px 9px; margin-right: 8px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; }
+.two p { color: var(--muted); margin: 0 0 12px; }
+.textlink { color: var(--gold-ink); font-weight: 600; }
+.note { background: var(--card); border: 1px solid var(--hair); border-left: 4px solid var(--gold); border-radius: 6px; padding: 16px 18px; color: var(--muted); font-size: 16px; }
+.note b { color: var(--ink); }
+
+/* document pages */
+.doc { padding-block: 48px 64px; }
+.doc h1 { color: var(--ink); font-size: clamp(36px, 6vw, 52px); }
+.doc h2 { font-size: 27px; margin-top: 36px; }
+.doc p, .doc li { color: #2c3a50; }
+.doc ul { padding-left: 22px; }
+.doc li { margin-bottom: 6px; }
+.dated { color: var(--muted); font-size: 15px; margin: -8px 0 28px; }
+.contact { background: var(--card); border: 1px solid var(--hair); border-radius: 8px; padding: 20px 22px; margin: 22px 0; }
+.contact .addr { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: .02em; user-select: all; overflow-wrap: anywhere; }
+dl.faq dt { font-weight: 600; margin-top: 20px; }
+dl.faq dd { margin: 4px 0 0; color: #2c3a50; }
+dl.faq dd ul { margin: 8px 0 0; }
+
+/* footer */
+footer { background: var(--navy); color: #9fb0c6; font-size: 15px; }
+footer .wrap { padding-block: 28px; display: flex; flex-direction: column; gap: 10px; }
+footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: #c8d2e0; }
+footer p { margin: 0; max-width: 60em; }
+@media (max-width: 520px) { body { font-size: 16px; } .hero .wrap { padding-block: 40px 48px; gap: 36px; } section { padding-block: 44px; } }
+</style>
+<div id="top"></div>
+<header class="mast"><div class="wrap">
+  <a class="brand" href="./" aria-label="Rulewise home"><b>RULEWISE</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="300" height="3" fill="#fff"/><path d="M1 2V18 M25 2V11 M50 2V11 M75 2V11 M100 2V18 M125 2V11 M175 2V11 M200 2V18 M225 2V11 M250 2V11 M275 2V11 M299 2V18" stroke="#fff" stroke-width="3" fill="none"/><path d="M150 2V20" stroke="#f2a93b" stroke-width="5" fill="none"/></svg></a>
+  <nav aria-label="Main"><a href="./">Home</a><a href="football.html" aria-current="page">Football app</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+  <div class="copy">
+    <p class="eyebrow">Rulewise: Football Officiating</p>
+    <h1>The down, the spot and the line to gain, on your wrist.</h1>
+    <p class="lead">An Apple Watch app built by a working football official. It keeps the down, the line of scrimmage and the line to gain in front of you between plays, so the crew always agrees on where things stand.</p>
+    <span class="pill">Coming to the App Store</span>
+    <span class="sub">For Apple Watch. No phone needed on the field.</span>
+  </div>
+  <div class="watch" role="img" aria-label="The app's main screen on an Apple Watch: second and 4, line of scrimmage plus 32, line to gain plus 28, lateral position 3.">
+    <div class="face" aria-hidden="true">
+      <div class="top">
+        <div class="nums">
+          <div class="dd"><span class="big">2nd</span><span class="dist">&amp; 4</span></div>
+          <div class="row"><span class="lbl">LOS</span><span class="big">+32</span></div>
+          <div class="row"><span class="lbl">LTG</span><span class="ltg">+28</span></div>
+        </div>
+        <div class="lanes"><small>LATERAL</small><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div>
+      </div>
+      <div class="btns"><span>&minus;5</span><span class="go">+</span><span>+5</span></div>
+    </div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>What the app does</h2>
+  <p class="intro">Every entry is made while the ball is dead, with controls sized for gloves.</p>
+  <div class="grid">
+    <div><h3>Down and distance</h3><p>One tap moves to the next down. The distance turns amber at 5 yards or less, when a 5-yard penalty would give a first down.</p></div>
+    <div><h3>Line of scrimmage</h3><p>Turn the Digital Crown to spot the ball, one yard per click. Plus and minus show which side of the 50 you are on.</p></div>
+    <div><h3>Line to gain</h3><p>Set when the series starts and fixed until it ends. Back the ball up on goal to go and it still reads goal to go.</p></div>
+    <div><h3>Penalty yardage</h3><p>Walk off 5, 10 or 15 yards with the &minus;5 and +5 buttons. Half the distance to the goal is applied for you.</p></div>
+    <div><h3>Game and play clocks</h3><p>The 40 and 25-second play clocks, the game clock, time-outs, intermissions, halftime and overtime.</p></div>
+    <div><h3>Score, time-outs and toss</h3><p>Keep the score, charge time-outs with the one-minute clock, and record the coin toss so the second-half choice is never in doubt.</p></div>
+  </div>
+  <p class="soon"><span>Coming soon</span> Penalty voice memos: record a short note after a flag, tagged with the quarter, clock, down and spot.</p>
+  <p class="soon also"><span>Coming soon</span> Football indicator: a wrist-worn down and yard-line indicator, with no battery and no screen.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="note"><b>A backup, not the official record.</b> The chains and the down box are the official down and line to gain. Rulewise is a memory aid for the crew. If the watch and the chains disagree, the chains govern until the crew resolves it.</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="./">Home</a><a href="football.html">Football app</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></div>
+  <p>&copy; 2026 Rulewise, LLC. All rights reserved. Washington, DC.</p>
+  <p>Rulewise is an independent company. It is not affiliated with, sponsored by or endorsed by the National Federation of State High School Associations (NFHS) or any state association. Apple Watch is a trademark of Apple Inc.</p>
+</div></footer>
+</body></html>
