@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Rulewise makes an Apple Watch app that tracks the down, line of scrimmage and line to gain for football officials.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap">
 <style>
 /* Rulewise, LLC. Layout: navy masthead and hero, light reading surface below, one gold accent. */
 :root {
@@ -41,25 +41,84 @@ h1 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 
 .pill { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 6px; padding: 9px 16px; }
 .pill + .sub { display: block; margin-top: 10px; color: #9fb0c6; font-size: 15px; }
 
-/* watch drawing */
-.watch { flex: 0 0 auto; margin: 0 auto; padding: 16px; border-radius: 66px; background: linear-gradient(145deg, #5b616a, #3a3f46 40%, #23272c); box-shadow: 0 22px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18); position: relative; }
-.watch::after { content: ""; position: absolute; right: -12px; top: 78px; width: 15px; height: 46px; border-radius: 5px; background: repeating-linear-gradient(0deg, #8a8f97 0 2px, #5b6068 2px 4px); }
-.face { width: 236px; height: 288px; border-radius: 50px; background: #000; color: #fff; padding: 26px 12px 16px; display: flex; flex-direction: column; gap: 8px; font-family: var(--body); }
-.face .top { flex: 1; display: flex; gap: 6px; }
-.face .nums { flex: 1; display: flex; flex-direction: column; }
-.face .dd { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-.face .big { font-weight: 700; font-size: 48px; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.face .dist { font-weight: 700; font-size: 25px; color: var(--amber); }
-.face .row { display: flex; align-items: baseline; gap: 6px; }
-.face .lbl { font-size: 13px; font-weight: 700; color: #8e8e93; }
-.face .ltg { font-size: 23px; font-weight: 700; }
-.face .lanes { width: 32px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-weight: 600; font-size: 19px; color: #666; padding-top: 2px; }
-.face .lanes small { font-size: 7px; font-weight: 700; color: #8e8e93; letter-spacing: .02em; }
-.face .lanes span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; }
-.face .lanes .on { background: #525252; color: #fff; font-weight: 700; }
-.face .btns { display: flex; gap: 5px; }
-.face .btns span { flex: 1; height: 50px; border-radius: 8px; background: #212121; display: grid; place-items: center; font-weight: 600; font-size: 20px; }
-.face .btns .go { background: #f28c29; color: #000; font-size: 32px; }
+/* watch simulation: same screens and rules logic as the Rulewise Watch Simulator */
+.sim { --pt: 1.15px; --chip: #212121; --orange: #f28c29; --grey: #8e8e93; flex: 0 0 auto; margin: 0 auto; width: calc(var(--pt) * 233 + 48px); display: flex; flex-direction: column; gap: 12px; }
+.sim button { font: inherit; color: inherit; border: 0; margin: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.sim .watch { width: calc(var(--pt) * 233); padding: calc(var(--pt) * 14); border-radius: calc(var(--pt) * 58); background: linear-gradient(145deg, #5b616a, #3a3f46 40%, #23272c); box-shadow: 0 22px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18); position: relative; user-select: none; -webkit-user-select: none; }
+.sim .crown { position: absolute; left: 100%; top: 74px; width: 48px; height: 54px; cursor: ns-resize; touch-action: none; border-radius: 8px; }
+.sim .crown::after { content: ""; position: absolute; left: -3px; top: 4px; width: 15px; height: 46px; border-radius: 5px; background: repeating-linear-gradient(0deg, #8a8f97 0 2px, #5b6068 2px 4px); background-position: 0 var(--turn, 0px); }
+.sim .nudge { position: absolute; left: calc(100% + 4px); width: 44px; height: 44px; border-radius: 50%; color: var(--gold); display: grid; place-items: center; }
+.sim .nudge:hover { background: var(--navy-2); }
+.sim .nudge.up { top: 28px; } .sim .nudge.down { top: 130px; }
+.sim .screen { width: calc(var(--pt) * 205); height: calc(var(--pt) * 251); border-radius: calc(var(--pt) * 44); background: #000; color: #fff; overflow: hidden; position: relative; font-family: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif; line-height: 1.45; touch-action: pan-y; }
+.sim .time { position: absolute; z-index: 1; right: calc(var(--pt) * 22); top: 0; height: calc(var(--pt) * 26); display: flex; align-items: center; font-size: calc(var(--pt) * 13); font-weight: 700; }
+.sim .strip { display: flex; height: 100%; transition: transform .28s ease-out; }
+.sim .pg { flex: 0 0 100%; height: 100%; padding: calc(var(--pt) * 26) calc(var(--pt) * 9) calc(var(--pt) * 16); display: flex; flex-direction: column; gap: calc(var(--pt) * 6); }
+.sim .pg.scroll { overflow-y: auto; scrollbar-width: none; gap: calc(var(--pt) * 5); }
+.sim .dots { position: absolute; bottom: calc(var(--pt) * 5); left: 0; right: 0; display: flex; justify-content: center; gap: calc(var(--pt) * 5); pointer-events: none; }
+.sim .dots i { width: calc(var(--pt) * 5); height: calc(var(--pt) * 5); border-radius: 50%; background: #555; } .sim .dots i.on { background: #fff; }
+.sim .banner { position: absolute; z-index: 8; top: calc(var(--pt) * 14); left: calc(var(--pt) * 20); right: calc(var(--pt) * 20); background: var(--orange); color: #000; font-weight: 800; font-size: calc(var(--pt) * 12); text-align: center; border-radius: calc(var(--pt) * 8); padding: calc(var(--pt) * 6); }
+.sim .chip { flex: 1; min-width: 0; min-height: calc(var(--pt) * 46); border-radius: calc(var(--pt) * 7); background: var(--chip); font-weight: 700; font-size: calc(var(--pt) * 18); padding: 0 calc(var(--pt) * 4); }
+.sim .chip.sm { min-height: calc(var(--pt) * 34); font-size: calc(var(--pt) * 13); }
+.sim .chip.hl, .sim .chip.go { background: var(--orange); color: #000; }
+.sim .chip.go { font-size: calc(var(--pt) * 30); line-height: 1; }
+.sim .chip:disabled { opacity: .35; cursor: default; }
+.sim .screen button:active, .sim .press { opacity: .55; }
+.sim .rw { display: flex; gap: calc(var(--pt) * 4); }
+.sim .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--pt) * 6); }
+.sim .cap { font-size: calc(var(--pt) * 9); font-weight: 800; color: var(--grey); text-transform: uppercase; letter-spacing: .03em; }
+.sim .msg { font-size: calc(var(--pt) * 10); font-weight: 700; color: var(--orange); text-align: center; }
+.sim .ch { display: flex; justify-content: space-between; font-size: calc(var(--pt) * 12); font-weight: 800; font-variant-numeric: tabular-nums; }
+.sim .ring { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.sim .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sim .rb { position: relative; font-size: calc(var(--pt) * 38); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.sim .rb.small { font-size: calc(var(--pt) * 30); } .sim .rb.red { color: #ff453a; }
+.sim .rl { position: relative; font-size: calc(var(--pt) * 10); font-weight: 700; color: var(--grey); white-space: nowrap; }
+.sim .gbar { flex: none; min-height: calc(var(--pt) * 42); border-radius: calc(var(--pt) * 10); background: var(--chip); display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--pt) * 8); }
+.sim .gt { font-size: calc(var(--pt) * 30); font-weight: 800; font-variant-numeric: tabular-nums; }
+.sim .gs { font-size: calc(var(--pt) * 10); font-weight: 800; color: #ff453a; } .sim .gs.run { color: #30d158; }
+.sim .tp { flex: 1; min-height: 0; display: flex; gap: calc(var(--pt) * 4); }
+.sim .lf { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sim .ln { display: flex; align-items: baseline; gap: calc(var(--pt) * 4); white-space: nowrap; }
+.sim .big { font-size: calc(var(--pt) * 42); font-weight: 900; line-height: 1.02; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.sim .dist { font-size: calc(var(--pt) * 22); font-weight: 800; } .sim .dist.amber { color: var(--amber); }
+.sim .lbl { font-size: calc(var(--pt) * 12); font-weight: 800; color: var(--grey); }
+.sim .val { font-size: calc(var(--pt) * 20); font-weight: 800; font-variant-numeric: tabular-nums; }
+.sim .val.spotting { animation: ltgblink 1s steps(1, end) infinite; }
+@keyframes ltgblink { 50% { opacity: .3; } }
+.sim .pen { margin-left: auto; font-size: calc(var(--pt) * 12); font-weight: 800; } .sim .pen.capped { color: var(--amber); }
+.sim .lanes { width: calc(var(--pt) * 30); display: flex; flex-direction: column; }
+.sim .lt { text-align: center; font-size: calc(var(--pt) * 6.5); font-weight: 800; color: var(--grey); white-space: nowrap; }
+.sim .lane { flex: 1; display: grid; place-items: center; }
+.sim .lane span { width: calc(var(--pt) * 28); height: calc(var(--pt) * 28); border-radius: 50%; display: grid; place-items: center; font-size: calc(var(--pt) * 17); font-weight: 700; color: #8a8a8a; }
+.sim .lane.on span { background: #525252; color: #fff; font-weight: 900; }
+.sim .mh { font-size: calc(var(--pt) * 12); font-weight: 800; }
+.sim .g2 .chip { font-size: calc(var(--pt) * 15); } .sim .g2 .chip.sm { font-size: calc(var(--pt) * 13); }
+.sim .tbox { flex: 1; min-height: calc(var(--pt) * 62); border-radius: calc(var(--pt) * 10); background: var(--chip); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.sim .tbox small { font-size: calc(var(--pt) * 10); font-weight: 800; }
+.sim .tbox b { font-size: calc(var(--pt) * 34); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.sim .tbox.on { background: var(--orange); color: #000; }
+.sim .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--pt) * 5); } .sim .g3 .chip { font-size: calc(var(--pt) * 19); }
+.sim .tocol { flex: 1; display: flex; flex-direction: column; gap: calc(var(--pt) * 6); text-align: center; }
+.sim .tocol .chip { flex: none; }
+.sim .tn { font-size: calc(var(--pt) * 11); font-weight: 800; }
+.sim .tod { display: flex; justify-content: center; gap: calc(var(--pt) * 4); }
+.sim .tod i { width: calc(var(--pt) * 12); height: calc(var(--pt) * 12); border-radius: 50%; background: #404040; } .sim .tod i.on { background: var(--orange); }
+.sim .tol { font-size: calc(var(--pt) * 10); font-weight: 700; color: var(--grey); }
+.sim .sheet { position: absolute; z-index: 5; inset: 0; background: #000; display: flex; flex-direction: column; gap: calc(var(--pt) * 7); padding: calc(var(--pt) * 26) calc(var(--pt) * 14) calc(var(--pt) * 16); }
+.sim .sheet .h { font-size: calc(var(--pt) * 12); color: var(--grey); font-weight: 700; }
+.sim .sheet .chip { flex: 1; min-height: calc(var(--pt) * 40); font-size: calc(var(--pt) * 15); }
+.sim .wheel { flex: 1; min-height: 0; position: relative; overflow-y: auto; scrollbar-width: none; scroll-snap-type: y mandatory; border-radius: calc(var(--pt) * 8); background: #1c1c1e; }
+.sim .wheel button { display: block; width: 100%; height: calc(var(--pt) * 40); color: #8a8a8a; font-weight: 900; font-size: calc(var(--pt) * 22); scroll-snap-align: center; }
+.sim .wheel button.on { color: #fff; background: #3a3a3c; }
+.sim .screens { width: calc(var(--pt) * 233); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 4px; }
+.sim .screens button { min-height: 44px; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: .05em; color: #c8d2e0; border-bottom: 2px solid var(--rule); }
+.sim .screens button:hover { color: #fff; } .sim .screens button[aria-current="true"] { color: #fff; border-bottom-color: var(--gold); }
+.sim .say { width: calc(var(--pt) * 233); min-height: 70px; margin: 0; text-align: center; font-size: 15px; line-height: 1.55; color: #c8d2e0; }
+.sim .tools { width: calc(var(--pt) * 233); display: flex; justify-content: center; gap: 20px; }
+.sim .tools button { min-height: 44px; font-size: 15px; color: #c8d2e0; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 355px) { .sim { --pt: .97px; } .sim .screens button { font-size: 15px; letter-spacing: 0; white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .sim .strip { transition: none; } .sim .val.spotting { animation: none; opacity: .5; } }
 
 /* sections */
 section { padding-block: 56px; }
@@ -115,18 +174,80 @@ footer p { margin: 0; max-width: 60em; }
     <span class="pill">Coming to the App Store</span>
     <span class="sub">For Apple Watch. No phone needed on the field.</span>
   </div>
-  <div class="watch" role="img" aria-label="The app's main screen on an Apple Watch: second and 4, line of scrimmage plus 32, line to gain plus 28, lateral position 3.">
-    <div class="face" aria-hidden="true">
-      <div class="top">
-        <div class="nums">
-          <div class="dd"><span class="big">2nd</span><span class="dist">&amp; 4</span></div>
-          <div class="row"><span class="lbl">LOS</span><span class="big">+32</span></div>
-          <div class="row"><span class="lbl">LTG</span><span class="ltg">+28</span></div>
+  <div class="sim" id="sim" role="group" aria-label="Interactive preview of the app on an Apple Watch">
+    <div class="watch">
+      <div class="screen" id="screen">
+        <div class="time" id="time" aria-hidden="true">9:41</div>
+        <div class="strip" id="strip">
+          <div class="pg" data-name="CLOCK">
+            <div class="ch"><span id="cPer">Q2 HOME</span></div>
+            <button class="ring" id="ring" data-act="play40"><svg aria-hidden="true"><rect id="ringBg" fill="none" stroke="#2e2e2e" stroke-width="3"/><rect id="ringFg" fill="none" stroke-width="5" stroke-linecap="round" pathLength="100"/></svg><span class="rb" id="rBig">--</span><span class="rl" id="rLbl">TAP FOR 40</span></button>
+            <button class="gbar" data-act="toggleGame"><span class="gt" id="gTime">4:12</span><span class="gs" id="gState">STOPPED</span></button>
+            <div class="rw"><button class="chip sm" data-act="play25" id="b25">25</button><button class="chip sm" data-confirm="endPeriod" id="bEndQ">END Q2</button><button class="chip sm" data-act="ready" id="bReady" hidden>READY</button></div>
+          </div>
+          <div class="pg" data-name="DOWN">
+            <div class="tp">
+              <div class="lf">
+                <div class="ln"><span class="big" id="down">2nd</span><span class="dist amber" id="dist">&amp; 4</span></div>
+                <div class="ln"><span class="lbl">LOS</span><span class="big" id="los">+32</span></div>
+                <button class="ln" data-act="editLTG" aria-label="Edit line to gain"><span class="lbl">LTG</span><span class="val" id="ltg">+28</span><span class="pen" id="pen"></span></button>
+              </div>
+              <div class="lanes" id="lanes"><div class="lt">LATERAL</div></div>
+            </div>
+            <div class="rw"><button class="chip" data-act="pen" data-arg="-5" aria-label="Minus 5 yards">&minus;5</button><button class="chip go" data-act="advance" aria-label="Next down">+</button><button class="chip" data-act="pen" data-arg="5" aria-label="Plus 5 yards">+5</button></div>
+          </div>
+          <div class="pg" data-name="MORE">
+            <div class="mh" id="moreHead"></div>
+            <div class="g2"><button class="chip" data-act="minusDown">&minus; DOWN</button><button class="chip" data-act="firstDown">1ST DOWN</button><button class="chip" data-act="flip" id="bFlip">FLIP</button><button class="chip" data-act="prev" id="bPrev">PREV</button></div>
+          </div>
+          <div class="pg" data-name="SCORE">
+            <div class="rw"><button class="tbox" data-act="selTeam" data-arg="H" id="tbH"><small>HOME</small><b id="sH">14</b></button><button class="tbox" data-act="selTeam" data-arg="V" id="tbV"><small>VISITORS</small><b id="sV">10</b></button></div>
+            <div class="g3"><button class="chip" data-act="score" data-arg="6">+6</button><button class="chip" data-act="score" data-arg="3">+3</button><button class="chip" data-act="score" data-arg="2">+2</button><button class="chip" data-act="score" data-arg="1">+1</button><button class="chip" data-act="minusOne">&minus;1</button><button class="chip" data-confirm="clearScore" id="bClr">CLR</button></div>
+            <button class="chip sm" style="flex:none" data-act="postScore">1:00 AFTER SCORE</button>
+          </div>
+          <div class="pg" data-name="TIME-OUTS">
+            <div class="cap" style="text-align:center" id="toHalf">1ST HALF</div>
+            <div class="rw">
+              <div class="tocol"><div class="tn">HOME</div><div class="tod" id="toDotsH"></div><div class="tol" id="toLeftH"></div><button class="chip sm hl" data-act="charge" data-arg="H" aria-label="Charge home">CHARGE</button><button class="chip sm" data-confirm="restore:H" id="bRestH">RESTORE</button></div>
+              <div class="tocol"><div class="tn">VISITORS</div><div class="tod" id="toDotsV"></div><div class="tol" id="toLeftV"></div><button class="chip sm hl" data-act="charge" data-arg="V" aria-label="Charge visitors">CHARGE</button><button class="chip sm" data-confirm="restore:V" id="bRestV">RESTORE</button></div>
+            </div>
+            <div class="tol" style="text-align:center">1:00 each. Unused do not carry over.</div>
+          </div>
+          <div class="pg scroll" data-name="TOSS">
+            <div id="tossGame" style="display:contents">
+              <div class="cap">Toss winner (3-2-1)</div>
+              <div class="rw"><button class="chip sm" data-act="tossW" data-arg="H" id="twH">HOME</button><button class="chip sm" data-act="tossW" data-arg="V" id="twV">VISITORS</button></div>
+              <div class="cap">Winner's option (3-2-3)</div>
+              <div class="g2" style="gap:calc(var(--pt)*4)"><button class="chip sm" data-act="tossC" data-arg="kick">KICK</button><button class="chip sm" data-act="tossC" data-arg="receive">RECEIVE</button><button class="chip sm" data-act="tossC" data-arg="deferral">DEFER</button><button class="chip sm" data-act="tossC" data-arg="goal">GOAL</button></div>
+              <div class="msg" id="tossSum"></div>
+              <div class="rw"><button class="chip sm" data-act="qtr" id="bQtr">QTR 12 MIN</button><button class="chip sm" data-act="half" id="bHalf">HALF 15 MIN</button></div>
+            </div>
+            <div id="tossOT" style="display:none">
+              <div class="cap" id="otCap"></div>
+              <div class="rw" id="otWinRow"><button class="chip sm" data-act="otWin" data-arg="H" id="owH">HOME</button><button class="chip sm" data-act="otWin" data-arg="V" id="owV">VISITORS</button></div>
+              <div class="cap" id="otNoToss">No toss. First choice alternates</div>
+              <div class="cap" id="otChooser"></div>
+              <div class="rw" id="otPickRow"><button class="chip sm" data-act="otPick" data-arg="off" id="opOff">OFFENSE</button><button class="chip sm" data-act="otPick" data-arg="def" id="opDef">DEFENSE</button></div>
+              <div class="msg" id="otSum"></div>
+            </div>
+            <div class="rw"><button class="chip sm" data-confirm="endGame" id="bEndGame">END GAME</button><button class="chip sm" data-confirm="newGame" id="bNewGame">NEW GAME</button></div>
+          </div>
         </div>
-        <div class="lanes"><small>LATERAL</small><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div>
+        <div class="sheet" id="ltgSheet" hidden>
+          <div class="h">Line to gain</div>
+          <div class="wheel" id="wheel"></div>
+          <div class="rw"><button class="chip" data-act="ltgCancel">CANCEL</button><button class="chip hl" data-act="ltgSet">SET</button></div>
+        </div>
+        <div class="banner" id="banner" hidden></div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
       </div>
-      <div class="btns"><span>&minus;5</span><span class="go">+</span><span>+5</span></div>
+      <button class="nudge up" data-turn="1" aria-label="Turn the crown up"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M2 10l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+      <div class="crown" id="crown" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Digital Crown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"></div>
+      <button class="nudge down" data-turn="-1" aria-label="Turn the crown down"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M2 2l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
     </div>
+    <div class="screens" id="screens"></div>
+    <p class="say" id="say">Try it. Tap the buttons, swipe the screen, or turn the crown with the arrows.</p>
+    <div class="tools"><button id="demo">Play the demo</button><button id="reset">Start over</button></div>
   </div>
 </div></div>
 
@@ -154,4 +275,372 @@ footer p { margin: 0; max-width: 60em; }
   <p>&copy; 2026 Rulewise, LLC. All rights reserved. Washington, DC.</p>
   <p>Rulewise is an independent company. It is not affiliated with, sponsored by or endorsed by the National Federation of State High School Associations (NFHS) or any state association. Apple Watch is a trademark of Apple Inc.</p>
 </div></footer>
+<script>
+/* Watch simulation. Rules logic comes from the Rulewise Watch Simulator; keep the two in step.
+   Ball position runs 0 to 100 from the offense's own goal line; "+" means past the 50. */
+(() => {
+  "use strict";
+  const PEN_SETTLE = 4, LTG_SETTLE = 10, CLOCK = 0, DOWN = 1, TOSS = 5;
+  const NAME = { H: "HOME", V: "VISITORS" }, other = t => t === "H" ? "V" : "H";
+  const $ = id => document.getElementById(id), sim = $("sim");
+  const pages = [...sim.querySelectorAll(".pg")];
+  const now = () => Date.now() / 1000;
+
+  /* formatting */
+  const fmt = t => { const s = Math.ceil(Math.max(0, t)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const hy = v => { const f = Math.floor(v); return v - f > .01 ? (f || "") + "\u00BD" : String(f); };
+  const spot = x => x === 50 ? "50" : x < 50 ? "\u2212" + hy(x) : "+" + hy(100 - x);
+  const ltgText = x => x >= 100 ? "G" : spot(x);
+  const ord = n => ["", "1st", "2nd", "3rd", "4th"][n];
+  const distText = () => S.ltg >= 100 ? "G" : hy(Math.max(1, S.ltg - S.los));
+  const say = t => { $("say").textContent = t; };
+
+  /* state */
+  let S, tab = DOWN, selTeam = "H", bannerUntil = 0, armed = {}, turn = 0, pick = null;
+  const fresh = (q = 12, h = 15) => ({
+    qMin: q, htMin: h, period: 1, gameRemaining: q * 60, gameStarted: null, pcMax: 0, pcRemaining: 0, pcStarted: null, pcExpired: false,
+    inter: null, queue: [], score: { H: 0, V: 0 }, tol: { H: 3, V: 3 }, down: 1, los: 25, ltg: 35, poss: "H", lane: 3, prev: null, undo: null, auto: null, pen: null,
+    tossWinner: null, tossChoice: null, otWinner: null, otFirst: null, over: false, pendingHalftime: false
+  });
+  function midGame() {
+    S = Object.assign(fresh(), { period: 2, gameRemaining: 252, score: { H: 14, V: 10 }, tol: { H: 2, V: 3 }, down: 2, los: 68, ltg: 72, tossWinner: "H", tossChoice: "deferral" });
+    markPrev(); tab = DOWN; selTeam = "H"; armed = {}; bannerUntil = 0; closeLTG();
+  }
+  const isOT = () => S.period > 4, perLabel = () => isOT() ? "OT" + (S.period - 4) : "Q" + S.period;
+  const running = () => S.gameStarted !== null;
+  const gameLeft = t => running() ? Math.max(0, S.gameRemaining - (t - S.gameStarted)) : S.gameRemaining;
+  const pcLeft = t => S.pcStarted === null ? S.pcRemaining : Math.max(0, S.pcRemaining - (t - S.pcStarted));
+  function flash(t) { $("banner").textContent = t; bannerUntil = Date.now() + 2500; }
+
+  /* clocks */
+  function clearPlay() { S.pcMax = S.pcRemaining = 0; S.pcStarted = null; S.pcExpired = false; }
+  function startPlay(secs) { if (secs === 25) lockLTG(); S.pcMax = S.pcRemaining = secs; S.pcStarted = now(); S.pcExpired = false; }
+  function setGame(run) {
+    if (S.over || S.inter || S.pendingHalftime || isOT()) return;
+    const t = now();
+    if (run && gameLeft(t) <= 0) { flash("Period has expired"); return; }
+    S.gameRemaining = gameLeft(t);
+    if (run) { lockLTG(); S.gameStarted = t; say("Game clock running. Tap it again to stop it."); }
+    else { S.gameStarted = null; startPlay(40); say("Game clock stopped. The 40-second play clock starts by itself."); }
+  }
+  function startInter(secs, name, rest, at = now()) {
+    if (running()) { S.gameRemaining = gameLeft(at); S.gameStarted = null; }
+    clearPlay(); S.inter = { name, total: secs, ends: at + secs };
+    if (rest) S.queue = rest;
+  }
+  function endInter(early) {
+    const i = S.inter; if (!i) return;
+    S.inter = null;
+    say(i.name + (early ? " ended early. Both teams are ready." : " is over."));
+    if (S.queue.length) { const n = S.queue.shift(); startInter(n.seconds, n.name, null, early ? now() : i.ends); }
+  }
+  function tick() {
+    const t = now(); let buzz = false;
+    if (running() && gameLeft(t) <= 0) { S.gameRemaining = 0; S.gameStarted = null; say("Period clock expired. Play continues until the down ends."); buzz = true; }
+    if (S.pcStarted !== null && pcLeft(t) <= 0) { S.pcRemaining = 0; S.pcStarted = null; S.pcExpired = true; say("Play clock reached 0. Delay of game if not snapped."); }
+    while (S.inter && S.inter.ends <= t) { endInter(false); if (!S.inter) buzz = true; }
+    if (S.pen && !S.pen.settled && t - S.pen.t >= PEN_SETTLE) { S.pen.settled = true; markPrev(); }
+    if (S.auto && !(S.pen && !S.pen.settled) && t - S.auto.t >= LTG_SETTLE) lockLTG();
+    if (buzz && !S.inter && !S.over && S.pcMax === 0) flash("Ready for play: tap 25");
+  }
+
+  /* periods */
+  function endPeriod() {
+    if (S.over) return;
+    const p = S.period, tied = S.score.H === S.score.V;
+    if (S.pendingHalftime) return;
+    if (p === 1 || p === 3) {
+      S.period++; S.gameRemaining = S.qMin * 60; S.gameStarted = null;
+      startInter(60, "INTERMISSION"); say("End of the quarter. Down, spot and line to gain carry over. Tap READY to skip the wait.");
+    } else if (p === 2) {
+      Object.assign(S, { period: 3, gameRemaining: S.qMin * 60, gameStarted: null, tol: { H: 3, V: 3 }, down: 1, pendingHalftime: true, inter: null, queue: [] });
+      clearPlay(); say(secondHalfText() + ". Tap the ring to start halftime.");
+    } else if (!tied) finish(p === 4 ? "Final" : "Final after overtime");
+    else {
+      S.period++; if (p === 4) { S.gameRemaining = 0; S.gameStarted = null; }
+      S.tol = { H: 1, V: 1 }; S.otFirst = null; startInter(p === 4 ? 180 : 120, "OT INTERMISSION");
+      S.down = 1; S.los = 90; S.ltg = 100; S.auto = S.pen = null; markPrev();
+      say("Score tied. Overtime: pick offense or defense on the TOSS screen.");
+    }
+  }
+  function finish(label) {
+    if (running()) { S.gameRemaining = gameLeft(now()); S.gameStarted = null; }
+    S.over = true; S.pendingHalftime = false; clearPlay(); S.inter = null; S.queue = [];
+    say(label + ": Home " + S.score.H + ", Visitors " + S.score.V + ". Tap Start over to go again.");
+  }
+
+  /* downs */
+  const snap = () => ({ los: S.los, lane: S.lane, poss: S.poss, down: S.down, ltg: S.ltg });
+  function markPrev() { S.undo = null; S.prev = snap(); }
+  const setLine = () => { S.ltg = Math.min(S.los + 10, 100); };
+  function advanceDown() {
+    const spotWas = snap(), prevWas = S.prev; let r;
+    S.pen = S.auto = null;
+    if (S.los >= S.ltg) { S.down = 1; setLine(); say("At or past the line to gain: 1st & " + distText() + "."); }
+    else if (S.down >= 4 && isOT()) { markPrev(); r = otNext(); S.undo = { spot: spotWas, prev: prevWas }; return r; }
+    else if (S.down >= 4) { S.poss = other(S.poss); S.los = 100 - S.los; S.down = 1; setLine(); say("Fourth down short of the line to gain. " + NAME[S.poss] + " ball, new series."); }
+    else { S.down++; say("One tap moves to the next down: " + ord(S.down) + " & " + distText() + "."); }
+    markPrev(); S.undo = { spot: spotWas, prev: prevWas };
+  }
+  const FIRST = "First down. The line to gain blinks and follows the ball until the spot is set.";
+  function afterLos() {
+    const a = S.auto;
+    if (a) {
+      if (S.los < a.ltg) { S.down = a.down; S.ltg = a.ltg; S.auto = null; say("Ball back short of the line to gain. First down withdrawn."); }
+      else { setLine(); a.t = now(); say(FIRST); }
+    } else if (S.los >= S.ltg && S.ltg < 100) {
+      S.auto = { down: S.down, ltg: S.ltg, t: now() }; S.down = 1; setLine();
+      say(FIRST);
+    }
+  }
+  function lockLTG() { if (!S.auto) return; S.auto = null; say("Line to gain locked at " + ltgText(S.ltg) + " for the series."); }
+  function minusDown() {
+    S.auto = null;
+    if (S.undo) { const u = S.undo; Object.assign(S, u.spot); S.prev = u.prev; S.undo = S.pen = null; say("Last down change undone: " + ord(S.down) + " & " + distText() + " at " + spot(S.los) + "."); }
+    else if (S.down > 1) { S.down--; say("Down corrected to " + ord(S.down) + "."); }
+    else say("Already 1st down.");
+  }
+  function crownLOS(n) {
+    S.pen = S.undo = null;
+    let v = S.los;
+    if (v !== Math.floor(v)) { v = n > 0 ? Math.ceil(v) : Math.floor(v); n += n > 0 ? -1 : 1; }
+    S.los = Math.max(0, Math.min(100, v + n));
+    say("Each click of the crown moves the ball one yard."); afterLos();
+  }
+  function penStep(n) {
+    const t = now(), live = S.pen && !S.pen.settled && t - S.pen.t < PEN_SETTLE;
+    const base = live ? S.pen.base : S.los, total = (live ? S.pen.total : 0) + n;
+    const room = (total > 0 ? 100 - base : base) / 2, move = Math.min(Math.abs(total), room), capped = move < Math.abs(total);
+    S.pen = { base, total, capped, t, settled: false }; S.undo = null; S.los = base + Math.sign(total) * move;
+    say(capped ? "Half the distance to the goal, applied for you: ball at " + spot(S.los) + "." : total ? Math.abs(total) + "-yard walk-off from " + spot(base) + " to " + spot(S.los) + "." : "Back to " + spot(base) + ".");
+    afterLos();
+  }
+
+  /* overtime */
+  const otChooser = () => !S.otWinner ? null : (S.period - 4) % 2 ? S.otWinner : other(S.otWinner);
+  function otStart(t, which) { Object.assign(S, { poss: t, los: 90, ltg: 100, down: 1, pen: null, auto: null, lane: 3 }); markPrev(); say("Overtime, " + which + " series: " + NAME[t] + " ball, 1st & goal at the 10."); }
+  function otNext() {
+    if (!S.otFirst) { say("Choose offense or defense first."); return "needToss"; }
+    if (S.poss !== S.otFirst) { say("Both series complete. If still tied, end the period for another overtime."); return; }
+    otStart(other(S.poss), "second");
+  }
+
+  /* toss */
+  function tossSummary() {
+    if (!S.tossWinner || !S.tossChoice) return "Choose winner and option";
+    const w = NAME[S.tossWinner], l = NAME[other(S.tossWinner)];
+    return { deferral: w + " defers. " + l + " chooses first for the 1st half", kick: w + " kicks. " + l + " chooses the goal", receive: w + " receives. " + l + " chooses the goal", goal: w + " picks goal. " + l + " kicks or receives" }[S.tossChoice];
+  }
+  const secondHalfText = () => !S.tossWinner || !S.tossChoice ? "Second half: toss not recorded" : "Second half: " + NAME[S.tossChoice === "deferral" ? S.tossWinner : other(S.tossWinner)] + " has first choice";
+
+  /* buttons */
+  const ACT = {
+    play40() {
+      if (S.pendingHalftime) { S.pendingHalftime = false; startInter(S.htMin * 60, "HALFTIME", [{ name: "WARM-UP", seconds: 180 }]); say("Halftime running. Tap READY to skip ahead."); return; }
+      if (S.inter || S.over) return;
+      startPlay(40); say("40-second play clock running.");
+    },
+    play25() { if (S.inter || S.over || S.pendingHalftime) return; const was = S.auto; startPlay(25); say("25-second play clock running." + (was ? " That also locks the line to gain at " + ltgText(S.ltg) + "." : "")); },
+    toggleGame() { setGame(!running()); },
+    ready() { endInter(true); },
+    endPeriod() { endPeriod(); if (isOT() && !S.otFirst && !S.over) tab = TOSS; },
+    advance() { if (advanceDown() === "needToss") tab = TOSS; },
+    pen(a) { penStep(+a); },
+    lane(a) { S.lane = +a; say("Lateral position " + a + (a === "1" ? ", the press box side." : ". 1 is the press box side.")); },
+    editLTG() { openLTG(); },
+    ltgCancel() { closeLTG(); },
+    ltgSet() { S.auto = null; S.ltg = pick; closeLTG(); say("Line to gain corrected to " + ltgText(S.ltg) + "."); },
+    minusDown,
+    firstDown() { S.pen = S.auto = null; S.down = 1; setLine(); markPrev(); say("First down at " + spot(S.los) + ", line to gain " + ltgText(S.ltg) + "."); },
+    flip() {
+      if (isOT()) { if (otNext() === "needToss") tab = TOSS; return; }
+      S.pen = S.auto = null; S.poss = other(S.poss); S.los = 100 - S.los; S.down = 1; setLine(); markPrev(); say("Change of possession at the spot: " + NAME[S.poss] + " ball.");
+    },
+    prev() { S.pen = S.auto = null; Object.assign(S, S.prev); say("Ball returned to the previous spot, " + spot(S.los) + ", " + ord(S.down) + " down."); },
+    selTeam(a) { selTeam = a; say(NAME[a] + " selected."); },
+    score(a) { S.score[selTeam] += +a; say({ 6: "Touchdown ", 3: "Field goal ", 2: "Safety or 2-point try ", 1: "1-point try " }[a] + NAME[selTeam] + ". Score " + S.score.H + "-" + S.score.V + "."); },
+    minusOne() { if (S.score[selTeam]) S.score[selTeam]--; say("Score corrected: " + S.score.H + "-" + S.score.V + "."); },
+    clearScore() { S.score[selTeam] = 0; say("Score cleared for " + NAME[selTeam] + "."); },
+    postScore() { if (S.over || S.inter || S.pendingHalftime) return; startInter(60, "INTERMISSION"); tab = CLOCK; say("One-minute intermission after a score. Tap READY to end it early."); },
+    charge(t) {
+      if (S.inter || S.over || S.pendingHalftime) { say("A break is already running. Tap READY on the CLOCK screen to end it."); return; }
+      if (!S.tol[t]) { say(NAME[t] + " has no time-outs left."); flash("No time-outs left"); return; }
+      S.tol[t]--; startInter(60, "TIME-OUT " + NAME[t]); tab = CLOCK; say(NAME[t] + " time-out charged, " + S.tol[t] + " left. Tap READY to end it early.");
+    },
+    restore(t) { S.tol[t]++; if (S.inter && S.inter.name === "TIME-OUT " + NAME[t]) S.inter = null; say(NAME[t] + " time-out restored, " + S.tol[t] + " left."); },
+    tossW(a) { S.tossWinner = a; say(tossSummary() + "."); },
+    tossC(a) { S.tossChoice = a; say(tossSummary() + "."); },
+    qtr() {
+      const c = [12, 10, 8, 6], old = S.qMin; S.qMin = c[(c.indexOf(old) + 1) % 4];
+      const at = S.period === 1 && !running() && S.gameRemaining === old * 60;
+      if (at) S.gameRemaining = S.qMin * 60;
+      say("Quarters set to " + S.qMin + " minutes" + (at ? "." : ", from the next quarter."));
+    },
+    half() { S.htMin = S.htMin >= 20 ? 10 : S.htMin + 1; say("Halftime set to " + S.htMin + " minutes."); },
+    otWin(a) { S.otWinner = a; S.otFirst = null; },
+    otPick(a) { const c = otChooser(); if (!c) return; S.otFirst = a === "off" ? c : other(c); otStart(S.otFirst, "first"); tab = DOWN; },
+    endGame() { tab = CLOCK; if (S.over) flash("Game is already over"); else finish("Final"); },
+    newGame() { S = fresh(S.qMin, S.htMin); markPrev(); tab = CLOCK; say("New game: four " + S.qMin + "-minute quarters, three time-outs per half."); }
+  };
+
+  /* line-to-gain wheel: whatever is centered is picked */
+  let choices = [];
+  function openLTG() {
+    choices = []; for (let x = Math.floor(S.los) + 1; x <= 100; x++) choices.push(x);
+    if (S.ltg > S.los && !choices.includes(S.ltg)) choices.push(S.ltg);
+    if (!choices.length) return;
+    choices.sort((a, b) => a - b);
+    const w = $("wheel"); $("ltgSheet").hidden = false;
+    w.innerHTML = choices.map(x => `<button data-x="${x}">${ltgText(x)}</button>`).join("");
+    const pad = (w.clientHeight - w.firstChild.offsetHeight) / 2 + "px"; w.style.setProperty("--pad", pad);
+    w.firstChild.style.marginTop = pad; w.lastChild.style.marginBottom = pad;
+    pickAt(Math.max(0, choices.indexOf(S.ltg)), true); say("Scroll the wheel or turn the crown, then tap SET.");
+  }
+  function closeLTG() { $("ltgSheet").hidden = true; }
+  function pickAt(i, move) {
+    i = Math.max(0, Math.min(choices.length - 1, i)); pick = choices[i];
+    const w = $("wheel"); [...w.children].forEach((b, j) => b.classList.toggle("on", j === i));
+    if (move) w.scrollTop = i * w.firstChild.offsetHeight;
+  }
+  $("wheel").addEventListener("scroll", () => { const w = $("wheel"); if (!$("ltgSheet").hidden) pickAt(Math.round(w.scrollTop / w.firstChild.offsetHeight)); });
+
+  function crown(n) {
+    turn += n;
+    if (!$("ltgSheet").hidden) pickAt(choices.indexOf(pick) + n, true);
+    else if (tab === DOWN) crownLOS(n);
+    else if (tab === CLOCK && !running() && !S.inter && !S.over && !isOT() && !S.pendingHalftime) { S.gameRemaining = Math.max(0, Math.min(S.qMin * 60, Math.ceil(S.gameRemaining) + n)); say("With the clock stopped, the crown corrects it a second at a time."); }
+    else say("The crown moves the ball on the DOWN screen and corrects a stopped clock on the CLOCK screen.");
+  }
+
+  /* drawing */
+  const txt = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+  const cls = (id, c, on) => $(id).classList.toggle(c, !!on);
+  const confirmLabel = (id, key, label) => { const on = armed[key] > Date.now(); txt(id, on ? "TAP AGAIN" : label); cls(id, "hl", on); };
+  function ringView(t) {
+    if (S.over) return [S.score.H + "-" + S.score.V, "FINAL", 0, "", "small"];
+    if (S.pendingHalftime) return [fmt(S.htMin * 60), "HALFTIME \u00B7 TAP TO START", 1, "#f28c29", "small"];
+    if (S.inter) { const l = Math.max(0, S.inter.ends - t); return [fmt(l), S.inter.name, l / S.inter.total, "#f28c29", "small"]; }
+    if (S.pcExpired) return ["0", "DELAY OF GAME", 0, "", "red"];
+    if (S.pcMax) { const l = pcLeft(t); return [String(Math.ceil(l)), "PLAY CLOCK " + S.pcMax, l / S.pcMax, l <= 5 ? "#ff453a" : "#30d158"]; }
+    return ["--", "TAP FOR 40", 0, ""];
+  }
+  function draw() {
+    const t = now(), sheet = !$("ltgSheet").hidden, d = new Date();
+    $("strip").style.transform = `translateX(${-100 * tab}%)`;
+    pages.forEach((p, i) => { p.inert = i !== tab || sheet; });
+    [...$("dots").children].forEach((e, i) => e.classList.toggle("on", i === tab));
+    [...$("screens").children].forEach((e, i) => e.setAttribute("aria-current", i === tab));
+    txt("time", (d.getHours() % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0"));
+    $("banner").hidden = Date.now() >= bannerUntil;
+    /* clock */
+    txt("cPer", perLabel() + " " + NAME[S.poss] + " \u00B7 " + S.score.H + "-" + S.score.V);
+    const [big, label, frac, color, kind] = ringView(t), W = $("ring").clientWidth, H = $("ring").clientHeight, pt = W / 187;
+    txt("rBig", big); txt("rLbl", label); cls("rBig", "small", kind === "small"); cls("rBig", "red", kind === "red");
+    for (const id of ["ringBg", "ringFg"]) for (const [k, v] of Object.entries({ x: 2.5 * pt, y: 2.5 * pt, width: Math.max(0, W - 5 * pt), height: Math.max(0, H - 5 * pt), rx: 16 * pt })) $(id).setAttribute(k, v);
+    $("ringFg").setAttribute("stroke", color || "none"); $("ringFg").setAttribute("stroke-dasharray", frac * 100 + " 100"); $("ringFg").style.display = frac > 0 ? "" : "none";
+    txt("gTime", isOT() ? "OT" : fmt(gameLeft(t))); txt("gState", running() ? "RUNNING" : "STOPPED"); cls("gState", "run", running());
+    $("b25").hidden = !!S.inter; $("bReady").hidden = !S.inter; confirmLabel("bEndQ", "endPeriod", "END " + perLabel());
+    /* down and more */
+    txt("down", ord(S.down)); txt("dist", "& " + distText()); cls("dist", "amber", S.ltg - S.los <= 5);
+    txt("los", spot(S.los)); txt("ltg", ltgText(S.ltg)); cls("ltg", "spotting", S.auto);
+    const p = S.pen && !S.pen.settled ? S.pen : null;
+    txt("pen", p ? (p.total >= 0 ? "+" : "\u2212") + Math.abs(p.total) + (p.capped ? " \u00BDD" : "") : ""); cls("pen", "capped", p && p.capped);
+    sim.querySelectorAll(".lane").forEach(b => { const on = +b.dataset.arg === S.lane; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    txt("moreHead", ord(S.down) + " & " + distText() + " \u00B7 " + spot(S.los) + " \u00B7 " + NAME[S.poss]); txt("bFlip", isOT() ? "NEXT SERIES" : "FLIP"); txt("bPrev", "PREV " + spot(S.prev.los));
+    /* score and time-outs */
+    for (const k of ["H", "V"]) {
+      const total = isOT() ? 1 : 3;
+      txt("s" + k, String(S.score[k])); cls("tb" + k, "on", selTeam === k); $("tb" + k).setAttribute("aria-pressed", selTeam === k);
+      const h = Array.from({ length: total }, (_, i) => `<i${i < S.tol[k] ? ' class="on"' : ""}></i>`).join(""), e = $("toDots" + k); if (e.innerHTML !== h) e.innerHTML = h;
+      txt("toLeft" + k, S.tol[k] + " left"); $("bRest" + k).disabled = S.tol[k] >= total; confirmLabel("bRest" + k, "restore:" + k, "RESTORE");
+      cls("tw" + k, "hl", S.tossWinner === k); cls("ow" + k, "hl", S.otWinner === k);
+    }
+    confirmLabel("bClr", "clearScore", "CLR"); txt("toHalf", isOT() ? "EACH OT PERIOD" : S.period <= 2 ? "1ST HALF" : "2ND HALF");
+    /* toss */
+    const ot = isOT(), ch = otChooser(), win = S.period === 5 || !S.otWinner, show = (id, on, as = "") => { $(id).style.display = on ? as : "none"; };
+    show("tossGame", !ot, "contents"); show("tossOT", ot, "contents");
+    sim.querySelectorAll('[data-act="tossC"]').forEach(b => b.classList.toggle("hl", b.dataset.arg === S.tossChoice));
+    txt("tossSum", S.period === 3 || S.period === 4 ? secondHalfText() : tossSummary()); txt("bQtr", "QTR " + S.qMin + " MIN"); txt("bHalf", "HALF " + S.htMin + " MIN");
+    if (ot) {
+      txt("otCap", "OT " + (S.period - 4) + " toss"); show("otWinRow", win); show("otNoToss", !win); show("otChooser", ch); show("otPickRow", ch);
+      if (ch) txt("otChooser", NAME[ch] + " chooses");
+      cls("opOff", "hl", ch && S.otFirst === ch); cls("opDef", "hl", S.otFirst && S.otFirst !== ch); txt("otSum", S.otFirst ? NAME[S.otFirst] + " on offense first" : "Same end for both series");
+    }
+    confirmLabel("bEndGame", "endGame", "END GAME"); confirmLabel("bNewGame", "newGame", "NEW GAME");
+    /* crown */
+    const c = $("crown"); c.setAttribute("aria-valuenow", sheet ? pick : S.los); c.setAttribute("aria-valuetext", sheet ? "Line to gain " + ltgText(pick) : "Line of scrimmage " + spot(S.los));
+    c.style.setProperty("--turn", -turn + "px");
+  }
+
+  /* build tabs, dots, lanes */
+  $("screens").innerHTML = pages.map((p, i) => `<button data-page="${i}">${p.dataset.name}</button>`).join("");
+  $("dots").innerHTML = "<i></i>".repeat(pages.length);
+  $("lanes").insertAdjacentHTML("beforeend", [1, 2, 3, 4, 5].map(n => `<button class="lane" data-act="lane" data-arg="${n}" aria-label="Lateral position ${n}"><span>${n}</span></button>`).join(""));
+
+  const HELP = ["Tap the ring for the 40, or the game clock to start and stop it.", "Down, spot and line to gain. Tap LTG to correct it.", "Fix the down, start a series, flip possession or go back to the previous spot.", "Pick a team, then add points.", "Charge a time-out and the one-minute clock starts.", "Record the toss and set the quarter and halftime lengths."];
+  function go(i) { closeLTG(); tab = Math.max(0, Math.min(pages.length - 1, i)); say(HELP[tab]); }
+  function press(b) {
+    const d = b.dataset;
+    if (d.confirm) {
+      const [key, arg] = d.confirm.split(":");
+      if (armed[d.confirm] > Date.now()) { delete armed[d.confirm]; ACT[key](arg); }
+      else { armed[d.confirm] = Date.now() + 3000; say("Tap again within 3 seconds to confirm."); }
+    } else if (d.act) ACT[d.act](d.arg);
+    else if (d.turn) crown(+d.turn);
+    else if (d.page) go(+d.page);
+    else if (d.x) pickAt(choices.indexOf(+d.x), true);
+    draw();
+  }
+
+  /* taps and swipes */
+  let start = null, swiped = false;
+  $("screen").addEventListener("pointerdown", e => { start = { x: e.clientX, y: e.clientY }; swiped = false; });
+  addEventListener("pointerup", e => {
+    if (!start) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y; start = null;
+    if ($("ltgSheet").hidden && Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; stopDemo(); go(tab + (dx < 0 ? 1 : -1)); draw(); setTimeout(() => { swiped = false; }, 50); }
+  });
+  addEventListener("pointercancel", () => { start = null; });
+  sim.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b || (swiped && $("screen").contains(b))) return;
+    if (b.id === "demo") { if (demoRun) { stopDemo(); say("Demo stopped. Your turn."); } else playDemo(); return; }
+    stopDemo();
+    if (b.id === "reset") { midGame(); say("Back to the start: 2nd & 4 at +32."); draw(); return; }
+    press(b);
+  });
+
+  /* Digital Crown: drag, scroll wheel or arrow keys */
+  const cr = $("crown"); let y0 = null, acc = 0;
+  cr.addEventListener("pointerdown", e => { stopDemo(); y0 = e.clientY; cr.setPointerCapture(e.pointerId); });
+  cr.addEventListener("pointermove", e => { if (y0 === null) return; const n = Math.trunc((y0 - e.clientY) / 9); if (n) { y0 -= n * 9; crown(n); draw(); } });
+  ["pointerup", "pointercancel"].forEach(t => cr.addEventListener(t, () => { y0 = null; }));
+  cr.addEventListener("wheel", e => { e.preventDefault(); stopDemo(); acc -= e.deltaY; const n = Math.trunc(acc / 40); if (n) { acc -= n * 40; crown(Math.max(-3, Math.min(3, n))); draw(); } }, { passive: false });
+  cr.addEventListener("keydown", e => { const n = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); stopDemo(); crown(n); draw(); } });
+
+  /* short demo: plays once when the watch comes into view, and stops at the first touch */
+  let demoRun = 0;
+  function stopDemo() { demoRun = 0; $("demo").textContent = "Play the demo"; $("say").setAttribute("aria-live", "polite"); }
+  async function playDemo() {
+    const id = demoRun = Math.random();
+    $("demo").textContent = "Stop the demo"; $("say").setAttribute("aria-live", "off");
+    midGame(); say("Here is a play in the 2nd quarter."); draw();
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const tap = q => async () => { const b = sim.querySelector(q); b.classList.add("press"); await wait(170); b.classList.remove("press"); if (demoRun === id) press(b); };
+    const spin = n => async () => { for (let i = 0; i < n && demoRun === id; i++) { crown(1); draw(); await wait(110); } };
+    const steps = [[1500, tap('[data-act="advance"]')], [1500, spin(6)], [2600, tap('[data-page="0"]')], [900, tap('[data-act="play25"]')], [2200, tap('[data-act="toggleGame"]')], [2500, tap('[data-page="1"]')], [900, tap('[data-arg="-5"]')], [700, tap('[data-arg="-5"]')], [2400, tap('[data-page="3"]')], [900, tap('[data-act="score"][data-arg="3"]')], [2200, tap('[data-page="1"]')]];
+    for (const [ms, step] of steps) { await wait(ms); if (demoRun !== id) return; await step(); }
+    if (demoRun === id) { stopDemo(); say("Your turn. Tap the buttons, swipe the screen, or turn the crown with the arrows."); }
+  }
+
+  midGame(); draw();
+  setInterval(() => { tick(); draw(); }, 250);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let touched = false;
+    ["pointerdown", "keydown"].forEach(t => sim.addEventListener(t, () => { touched = true; }, { once: true }));
+    const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen.disconnect(); if (!touched) playDemo(); } }, { threshold: .6 });
+    seen.observe($("screen"));
+  }
+})();
+</script>
 </body></html>
