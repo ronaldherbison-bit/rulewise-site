@@ -89,6 +89,7 @@ dl.faq dd ul { margin: 8px 0 0; }
 .lockup .area { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; padding-bottom: 12px; color: var(--gold); text-decoration: none; }
 .lead { text-wrap: pretty; }
 @media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
+.pill { background: none; color: var(--gold); box-shadow: inset 0 0 0 1px #6b6249; }
 
 
 /* meetings landing */
@@ -143,28 +144,37 @@ footer p { margin: 0; max-width: 60em; }
 <div id="top"></div>
 <header class="mast"><div class="wrap">
   <div class="lockup"><a class="brand" href="index.html" aria-label="Rulewise home"><b>RULEWISE</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="300" height="3" fill="#fff"/><path d="M1 2V18 M25 2V11 M50 2V11 M75 2V11 M100 2V18 M125 2V11 M175 2V11 M200 2V18 M225 2V11 M250 2V11 M275 2V11 M299 2V18" stroke="#fff" stroke-width="3" fill="none"/><path d="M150 2V20" stroke="#f2a93b" stroke-width="5" fill="none"/></svg></a><a class="area" href="meetings.html" aria-current="page">Meetings</a></div>
-  <nav aria-label="Main"><a href="motion-map.html">Motion Map</a><a href="football.html">Officiating</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="meetings.html" aria-current="page">Orderly</a><a href="motion-map.html">Motion Map</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main>
 <div class="hero"><div class="wrap">
   <div class="copy">
     <div class="name"><svg class="om" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="13" fill="#24344b"/><rect x="12" y="34" width="32" height="7" rx="3.5" fill="#7487a3"/><rect x="16" y="24.5" width="28" height="7" rx="3.5" fill="#c8d2e0"/><rect x="20" y="15" width="24" height="7" rx="3.5" fill="#2dd4bf"/></svg><div><b>orderly</b><span>by Rulewise</span></div></div>
     <h1>Always know what is in order.</h1>
-    <p class="lead">As motions are made, Orderly keeps track of what is on the floor, what is voted on first, and what anyone may move next.</p>
-    <a class="btn" href="motion-map.html">Try the Motion Map</a> <a class="btn alt" href="#contact">Ask to be a tester</a><span class="sub2">The Motion Map is free, with no account.</span>
+    <p class="lead">Orderly is a web app for meetings that vote on motions. It keeps track of what is on the floor, what has to be voted on first, and what anyone may move next. It is for chairs, secretaries and members of boards, clubs and associations.</p>
+    <a class="btn" href="motion-map.html">Try the Motion Map</a><span class="sub2">Free, no account. It is the part of Orderly you can use today.</span>
   </div>
   <figure class="example"><a href="motion-map.html" class="phone" aria-label="Open the Motion Map demo"><div class="scr"><img src="orderly-map.webp" width="595" height="1047" alt="Orderly during a meeting: an amendment is immediately pending on top of the main motion, with the motions that are in order now listed below"></div></a></figure>
 </div></div>
 
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="grid">
+    <div><h3>1. A motion is made</h3><p>Tap it in as it happens: a main motion, an amendment, a point of order.</p></div>
+    <div><h3>2. Orderly stacks it</h3><p>The newest motion goes on top, and the one decided first is marked &ldquo;Immediately pending.&rdquo;</p></div>
+    <div><h3>3. You see what is in order</h3><p>What anyone may move next, the most common first, and a plain reason for anything that has to wait.</p></div>
+  </div>
+</div></section>
+
 <section id="demo"><div class="wrap">
-  <h2>See the rest of Orderly</h2>
-  <p class="intro">Pick a part, then tap through it. These are real screens with a made-up club.</p>
+  <h2>What else Orderly does</h2>
+  <p class="intro">The Motion Map is one part. Here are the other four. Pick one, then tap through its real screens, shown with a made-up club.</p>
   <div class="tabs" role="tablist" aria-label="Parts of Orderly"><button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Record</button><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false">Preside</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false">Assembly</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false">Elections</button></div>
   <div class="tier" role="tabpanel" id="p0" aria-labelledby="t0">
-  <div class="side"><p class="who">For the secretary. Keep the record of what the group decides.</p><p class="st">Testers wanted.</p><ol><li><button type="button" aria-current="step"><b>Record each vote</b><span>The mover, the vote method and the vote required are on one screen.</span></button></li><li><button type="button"><b>Draft the minutes</b><span>Orderly drafts them from the motions you recorded. Export to Word or PDF.</span></button></li><li><button type="button"><b>Look up a decision</b><span>Every adopted motion is kept in one searchable list.</span></button></li><li><button type="button"><b>Keep the member list</b><span>Voting status and office for each member, with a spreadsheet export.</span></button></li></ol><button type="button" class="btn next">Next step</button></div>
+  <div class="side"><p class="who">For the secretary. Keep the record of what the group decides.</p><p class="st">Open to testers now.</p><ol><li><button type="button" aria-current="step"><b>Record each vote</b><span>The mover, the vote method and the vote required are on one screen.</span></button></li><li><button type="button"><b>Draft the minutes</b><span>Orderly drafts them from the motions you recorded. Export to Word or PDF.</span></button></li><li><button type="button"><b>Look up a decision</b><span>Every adopted motion is kept in one searchable list.</span></button></li><li><button type="button"><b>Keep the member list</b><span>Voting status and office for each member, with a spreadsheet export.</span></button></li></ol><button type="button" class="btn next">Next step</button></div>
   <div class="phone"><div class="scr"><img src="orderly-record-1-vote.webp" width="585" height="960" alt="Record each vote: Orderly screen with sample data"><img src="orderly-record-2-minutes.webp" width="585" height="705" alt="Draft the minutes: Orderly screen with sample data" hidden><img src="orderly-record-3-decisions.webp" width="585" height="960" alt="Look up a decision: Orderly screen with sample data" hidden><img src="orderly-record-4-members.webp" width="585" height="960" alt="Keep the member list: Orderly screen with sample data" hidden></div></div>
 </div><div class="tier" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
-  <div class="side"><p class="who">For the chair. Help with running the meeting as it happens.</p><p class="st">Testers wanted.</p><ol><li><button type="button" aria-current="step"><b>Know what to say</b><span>Orderly shows the words for each step, from stating the motion to the result.</span></button></li><li><button type="button"><b>Call on speakers</b><span>See who is waiting, for or against, and time each speech.</span></button></li><li><button type="button"><b>Put the question</b><span>Choose how to vote. Orderly shows the vote required and the quorum.</span></button></li></ol><button type="button" class="btn next">Next step</button></div>
+  <div class="side"><p class="who">For the chair. Help with running the meeting as it happens.</p><p class="st">Open to testers now.</p><ol><li><button type="button" aria-current="step"><b>Know what to say</b><span>Orderly shows the words for each step, from stating the motion to the result.</span></button></li><li><button type="button"><b>Call on speakers</b><span>See who is waiting, for or against, and time each speech.</span></button></li><li><button type="button"><b>Put the question</b><span>Choose how to vote. Orderly shows the vote required and the quorum.</span></button></li></ol><button type="button" class="btn next">Next step</button></div>
   <div class="phone"><div class="scr"><img src="orderly-preside-3-script.webp" width="585" height="960" alt="Know what to say: Orderly screen with sample data"><img src="orderly-preside-4-speakers.webp" width="585" height="960" alt="Call on speakers: Orderly screen with sample data" hidden><img src="orderly-preside-6-put.webp" width="585" height="960" alt="Put the question: Orderly screen with sample data" hidden></div></div>
 </div><div class="tier" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
   <div class="side"><p class="who">For every member, on their own phone.</p><p class="st">Coming soon.</p><ol><li><button type="button" aria-current="step"><b>Second a motion</b><span>Members see what is on the floor and can second it with one tap.</span></button></li><li><button type="button"><b>Ask to speak</b><span>Speak for or against, make a motion or raise a point of order.</span></button></li><li><button type="button"><b>Take the floor</b><span>The phone says when the chair has recognized you.</span></button></li><li><button type="button"><b>Vote</b><span>Vote from your seat, including by secret ballot.</span></button></li><li><button type="button"><b>Know it was cast</b><span>A secret ballot is saved without your name.</span></button></li></ol><button type="button" class="btn next">Next step</button></div>
@@ -184,7 +194,7 @@ footer p { margin: 0; max-width: 60em; }
 
 <section id="contact"><div class="wrap">
   <h2>Ask to be a tester</h2>
-  <p class="intro">Orderly is opening to a small group first. Testers use the meeting room free: the chair's script, motions and votes, and the minutes.</p>
+  <p class="intro">The parts for the chair and the secretary are open to a small group first, free. Tell us about your group and ask to join.</p>
   <a class="btn" href="https://orderly-motion-hub.base44.app/#ask-to-test">Ask to be a tester</a>
   <p class="intro small" style="margin-top:18px">Questions? Email <a class="textlink" href="mailto:info@rulewise.co?subject=Orderly">info@rulewise.co</a>. Orderly is a guide, not a ruling. Your chair, your parliamentarian and your own bylaws come first.</p>
 </div></section>
