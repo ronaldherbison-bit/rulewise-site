@@ -91,45 +91,6 @@ dl.faq dd ul { margin: 8px 0 0; }
 @media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
 
 
-/* front door */
-.door-hero { background: var(--navy); color: #fff; border-top: 1px solid var(--rule); }
-.door-hero .wrap { padding-block: 52px 64px; }
-.door-hero h1 { max-width: 15em; }
-.door-hero .lead { font-size: 20px; color: #c8d2e0; max-width: 34em; margin: 0 0 32px; }
-.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.door { display: flex; flex-direction: column; background: var(--navy-2); border: 1px solid #34465f; border-radius: 10px; overflow: hidden; text-decoration: none; color: #fff; }
-.door:hover { border-color: var(--gold); }
-.door .pic { height: 270px; background: #1d3050; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px; }
-.door .pic img { display: block; height: 100%; width: auto; min-width: 0; object-fit: contain; }
-.door .txt { padding: 22px 24px 24px; }
-.door h2 { margin: 0 0 6px; }
-.door p { margin: 0; color: #c8d2e0; }
-.door .more { display: block; margin-top: 14px; font-weight: 600; color: var(--gold); }
-.steps { width: 100%; max-width: 270px; display: grid; gap: 8px; font-weight: 600; font-size: 16px; }
-.steps span { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 10px 14px; }
-.steps span:nth-child(2) { background: #0f766e; color: #fff; }
-.steps span:nth-child(n+3) { background: #34486a; color: #c8d2e0; }
-.orderly { width: 100%; max-width: 270px; }
-.orderly .name { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.orderly .om { width: 42px; height: 42px; } .orderly b { font-family: "Space Grotesk", var(--body); font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
-@media (max-width: 640px) {
-  .orderly .name { margin-bottom: 9px; } .orderly .om { width: 32px; height: 32px; } .orderly b { font-size: 27px; }
-  .door-hero .wrap { padding-block: 32px 40px; }
-  .door-hero .lead { font-size: 18px; margin-bottom: 24px; }
-  .doors { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .door .pic { height: 170px; padding: 14px; }
-  .door .txt { padding: 16px 18px 18px; }
-  .steps { gap: 6px; font-size: 14px; } .steps span { padding: 5px 12px; }
-}
-
-
-/* section label beside the logo */
-.lockup { display: inline-flex; align-items: flex-end; gap: 12px; }
-.lockup .area { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; padding-bottom: 12px; color: var(--gold); text-decoration: none; }
-.lead { text-wrap: pretty; }
-@media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
-
-
 /* meetings landing */
 .name { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
 .name .om { width: 58px; height: 58px; flex: none; }
@@ -229,7 +190,7 @@ footer p { margin: 0; max-width: 60em; }
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div class="links"><a href="index.html">Rulewise home</a><a href="football.html">Football</a><a href="meetings.html">Meetings</a></div>
+  <div class="links"><a href="index.html">Rulewise home</a><a href="meetings.html">Meetings</a><a href="football.html">Football</a></div>
   <p>&copy; 2026 Rulewise, LLC. All rights reserved. Washington, DC.</p>
 </div></footer>
 <script>
