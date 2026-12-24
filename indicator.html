@@ -112,6 +112,20 @@ dl.faq dd ul { margin: 8px 0 0; }
 .vs ul { margin: 0; padding-left: 20px; color: var(--muted); }
 .vs li { margin-bottom: 6px; }
 
+
+/* section label beside the logo */
+.lockup { display: inline-flex; align-items: flex-end; gap: 12px; }
+.lockup .area { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; padding-bottom: 12px; color: var(--gold); text-decoration: none; }
+.lead { text-wrap: pretty; }
+@media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
+
+
+/* section label beside the logo */
+.lockup { display: inline-flex; align-items: flex-end; gap: 12px; }
+.lockup .area { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; padding-bottom: 12px; color: var(--gold); text-decoration: none; }
+.lead { text-wrap: pretty; }
+@media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
+
 /* footer */
 footer { background: var(--navy); color: #9fb0c6; font-size: 15px; }
 footer .wrap { padding-block: 28px; display: flex; flex-direction: column; gap: 10px; }
@@ -122,8 +136,8 @@ footer p { margin: 0; max-width: 60em; }
 </style>
 <div id="top"></div>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="./" aria-label="Rulewise home"><b>RULEWISE</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="300" height="3" fill="#fff"/><path d="M1 2V18 M25 2V11 M50 2V11 M75 2V11 M100 2V18 M125 2V11 M175 2V11 M200 2V18 M225 2V11 M250 2V11 M275 2V11 M299 2V18" stroke="#fff" stroke-width="3" fill="none"/><path d="M150 2V20" stroke="#f2a93b" stroke-width="5" fill="none"/></svg></a>
-  <nav aria-label="Main"><a href="./">Home</a><a href="football.html">NextDown</a><a href="indicator.html" aria-current="page">Indicator</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <div class="lockup"><a class="brand" href="index.html" aria-label="Rulewise home"><b>RULEWISE</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="300" height="3" fill="#fff"/><path d="M1 2V18 M25 2V11 M50 2V11 M75 2V11 M100 2V18 M125 2V11 M175 2V11 M200 2V18 M225 2V11 M250 2V11 M275 2V11 M299 2V18" stroke="#fff" stroke-width="3" fill="none"/><path d="M150 2V20" stroke="#f2a93b" stroke-width="5" fill="none"/></svg></a><a class="area" href="football.html">Football</a></div>
+  <nav aria-label="Main"><a href="nextdown.html">NextDown</a><a href="indicator.html" aria-current="page">Indicator</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
 </div></header>
 <main>
 <div class="hero"><div class="wrap">
@@ -152,7 +166,7 @@ footer p { margin: 0; max-width: 60em; }
   <p class="intro">Both keep the down, the line of scrimmage and the line to gain on your wrist. Pick the one that suits how you work.</p>
   <div class="vs">
     <article class="app"><span class="tag">Coming soon</span><h3>Football indicator</h3><p class="plat">Mechanical, worn on a strap</p><ul><li>Down, line of scrimmage and line to gain</li><li>Set by hand, with a click for every yard</li><li>No battery, no screen, nothing to charge</li></ul></article>
-    <article class="app"><span class="tag">Coming to the App Store</span><h3>NextDown by Rulewise</h3><p class="plat">Apple Watch</p><ul><li>Down, line of scrimmage and line to gain</li><li>Game and play clocks, penalty yardage, score, time-outs and coin toss</li></ul><p class="go"><a class="textlink" href="football.html">See NextDown &rarr;</a></p></article>
+    <article class="app"><span class="tag">Coming to the App Store</span><h3>NextDown by Rulewise</h3><p class="plat">Apple Watch</p><ul><li>Down, line of scrimmage and line to gain</li><li>Game and play clocks, penalty yardage, score, time-outs and coin toss</li></ul><p class="go"><a class="textlink" href="nextdown.html">See NextDown &rarr;</a></p></article>
   </div>
 </div></section>
 
@@ -164,7 +178,7 @@ footer p { margin: 0; max-width: 60em; }
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div class="links"><a href="./">Home</a><a href="football.html">NextDown</a><a href="indicator.html">Football indicator</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></div>
+  <div class="links"><a href="index.html">Rulewise home</a><a href="football.html">Football</a><a href="nextdown.html">NextDown</a><a href="indicator.html">Football indicator</a><a href="meetings.html">Meetings</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></div>
   <p>&copy; 2026 Rulewise, LLC. All rights reserved. Washington, DC.</p>
   <p>Rulewise is an independent company. It is not affiliated with, sponsored by or endorsed by the National Federation of State High School Associations (NFHS) or any state association. Apple Watch is a trademark of Apple Inc.</p>
 </div></footer>

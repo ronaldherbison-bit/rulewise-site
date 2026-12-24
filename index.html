@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Rulewise | Apps for officials and presiding officers</title>
+<title>Rulewise | Football and Meetings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Rulewise, LLC makes focused apps that help officials and presiding officers apply the rules correctly, starting with NextDown, an Apple Watch app for football officials.">
+<meta name="description" content="Rulewise, LLC makes tools for football officials and for people who run meetings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Space+Grotesk:wght@700&display=swap">
 <style>
 /* Rulewise, LLC. Layout: navy masthead and hero, light reading surface below, one gold accent. */
 :root {
@@ -40,26 +40,6 @@ h1 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 
 .hero p.lead { font-size: 20px; color: #c8d2e0; max-width: 34em; margin: 0 0 26px; }
 .pill { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 6px; padding: 9px 16px; }
 .pill + .sub { display: block; margin-top: 10px; color: #9fb0c6; font-size: 15px; }
-
-/* watch drawing */
-.watch { flex: 0 0 auto; margin: 0 auto; padding: 16px; border-radius: 66px; background: linear-gradient(145deg, #5b616a, #3a3f46 40%, #23272c); box-shadow: 0 22px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18); position: relative; }
-.watch::after { content: ""; position: absolute; right: -12px; top: 78px; width: 15px; height: 46px; border-radius: 5px; background: repeating-linear-gradient(0deg, #8a8f97 0 2px, #5b6068 2px 4px); }
-.face { width: 236px; height: 288px; border-radius: 50px; background: #000; color: #fff; padding: 26px 12px 16px; display: flex; flex-direction: column; gap: 8px; font-family: var(--body); }
-.face .top { flex: 1; display: flex; gap: 6px; }
-.face .nums { flex: 1; display: flex; flex-direction: column; }
-.face .dd { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-.face .big { font-weight: 700; font-size: 48px; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.face .dist { font-weight: 700; font-size: 25px; color: var(--amber); }
-.face .row { display: flex; align-items: baseline; gap: 6px; }
-.face .lbl { font-size: 13px; font-weight: 700; color: #8e8e93; }
-.face .ltg { font-size: 23px; font-weight: 700; }
-.face .lanes { width: 32px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-weight: 600; font-size: 19px; color: #666; padding-top: 2px; }
-.face .lanes small { font-size: 7px; font-weight: 700; color: #8e8e93; letter-spacing: .02em; }
-.face .lanes span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; }
-.face .lanes .on { background: #525252; color: #fff; font-weight: 700; }
-.face .btns { display: flex; gap: 5px; }
-.face .btns span { flex: 1; height: 50px; border-radius: 8px; background: #212121; display: grid; place-items: center; font-weight: 600; font-size: 20px; }
-.face .btns .go { background: #f28c29; color: #000; font-size: 32px; }
 
 /* sections */
 section { padding-block: 56px; }
@@ -103,6 +83,84 @@ dl.faq dd ul { margin: 8px 0 0; }
 .app p { margin: 0; color: var(--muted); }
 .app .go { margin-top: auto; padding-top: 8px; }
 
+
+/* section label beside the logo */
+.lockup { display: inline-flex; align-items: flex-end; gap: 12px; }
+.lockup .area { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; padding-bottom: 12px; color: var(--gold); text-decoration: none; }
+.lead { text-wrap: pretty; }
+@media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
+
+
+/* front door */
+.door-hero { background: var(--navy); color: #fff; border-top: 1px solid var(--rule); }
+.door-hero .wrap { padding-block: 52px 64px; }
+.door-hero h1 { max-width: 15em; }
+.door-hero .lead { font-size: 20px; color: #c8d2e0; max-width: 34em; margin: 0 0 32px; }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.door { display: flex; flex-direction: column; background: var(--navy-2); border: 1px solid #34465f; border-radius: 10px; overflow: hidden; text-decoration: none; color: #fff; }
+.door:hover { border-color: var(--gold); }
+.door .pic { height: 270px; background: #1d3050; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px; }
+.door .pic img { display: block; height: 100%; width: auto; min-width: 0; object-fit: contain; }
+.door .txt { padding: 22px 24px 24px; }
+.door h2 { margin: 0 0 6px; }
+.door p { margin: 0; color: #c8d2e0; }
+.door .more { display: block; margin-top: 14px; font-weight: 600; color: var(--gold); }
+.steps { width: 100%; max-width: 270px; display: grid; gap: 8px; font-weight: 600; font-size: 16px; }
+.steps span { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 10px 14px; }
+.steps span:nth-child(2) { background: #0f766e; color: #fff; }
+.steps span:nth-child(n+3) { background: #34486a; color: #c8d2e0; }
+.orderly { width: 100%; max-width: 270px; }
+.orderly .name { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.orderly .om { width: 42px; height: 42px; } .orderly b { font-family: "Space Grotesk", var(--body); font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
+@media (max-width: 640px) {
+  .orderly .name { margin-bottom: 9px; } .orderly .om { width: 32px; height: 32px; } .orderly b { font-size: 27px; }
+  .door-hero .wrap { padding-block: 32px 40px; }
+  .door-hero .lead { font-size: 18px; margin-bottom: 24px; }
+  .doors { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .door .pic { height: 170px; padding: 14px; }
+  .door .txt { padding: 16px 18px 18px; }
+  .steps { gap: 6px; font-size: 14px; } .steps span { padding: 5px 12px; }
+}
+
+
+/* section label beside the logo */
+.lockup { display: inline-flex; align-items: flex-end; gap: 12px; }
+.lockup .area { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; padding-bottom: 12px; color: var(--gold); text-decoration: none; }
+.lead { text-wrap: pretty; }
+@media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
+
+
+/* front door */
+.door-hero { background: var(--navy); color: #fff; border-top: 1px solid var(--rule); }
+.door-hero .wrap { padding-block: 52px 64px; }
+.door-hero h1 { max-width: 15em; }
+.door-hero .lead { font-size: 20px; color: #c8d2e0; max-width: 34em; margin: 0 0 32px; }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.door { display: flex; flex-direction: column; background: var(--navy-2); border: 1px solid #34465f; border-radius: 10px; overflow: hidden; text-decoration: none; color: #fff; }
+.door:hover { border-color: var(--gold); }
+.door .pic { height: 270px; background: #1d3050; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px; }
+.door .pic img { display: block; height: 100%; width: auto; min-width: 0; object-fit: contain; }
+.door .txt { padding: 22px 24px 24px; }
+.door h2 { margin: 0 0 6px; }
+.door p { margin: 0; color: #c8d2e0; }
+.door .more { display: block; margin-top: 14px; font-weight: 600; color: var(--gold); }
+.steps { width: 100%; max-width: 270px; display: grid; gap: 8px; font-weight: 600; font-size: 16px; }
+.steps span { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 10px 14px; }
+.steps span:nth-child(2) { background: #0f766e; color: #fff; }
+.steps span:nth-child(n+3) { background: #34486a; color: #c8d2e0; }
+.orderly { width: 100%; max-width: 270px; }
+.orderly .name { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.orderly .om { width: 42px; height: 42px; } .orderly b { font-family: "Space Grotesk", var(--body); font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
+@media (max-width: 640px) {
+  .orderly .name { margin-bottom: 9px; } .orderly .om { width: 32px; height: 32px; } .orderly b { font-size: 27px; }
+  .door-hero .wrap { padding-block: 32px 40px; }
+  .door-hero .lead { font-size: 18px; margin-bottom: 24px; }
+  .doors { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .door .pic { height: 170px; padding: 14px; }
+  .door .txt { padding: 16px 18px 18px; }
+  .steps { gap: 6px; font-size: 14px; } .steps span { padding: 5px 12px; }
+}
+
 /* footer */
 footer { background: var(--navy); color: #9fb0c6; font-size: 15px; }
 footer .wrap { padding-block: 28px; display: flex; flex-direction: column; gap: 10px; }
@@ -113,48 +171,34 @@ footer p { margin: 0; max-width: 60em; }
 </style>
 <div id="top"></div>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="./" aria-label="Rulewise home"><b>RULEWISE</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="300" height="3" fill="#fff"/><path d="M1 2V18 M25 2V11 M50 2V11 M75 2V11 M100 2V18 M125 2V11 M175 2V11 M200 2V18 M225 2V11 M250 2V11 M275 2V11 M299 2V18" stroke="#fff" stroke-width="3" fill="none"/><path d="M150 2V20" stroke="#f2a93b" stroke-width="5" fill="none"/></svg></a>
-  <nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="football.html">NextDown</a><a href="indicator.html">Indicator</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <div class="lockup"><a class="brand" href="index.html" aria-label="Rulewise home"><b>RULEWISE</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="300" height="3" fill="#fff"/><path d="M1 2V18 M25 2V11 M50 2V11 M75 2V11 M100 2V18 M125 2V11 M175 2V11 M200 2V18 M225 2V11 M250 2V11 M275 2V11 M299 2V18" stroke="#fff" stroke-width="3" fill="none"/><path d="M150 2V20" stroke="#f2a93b" stroke-width="5" fill="none"/></svg></a></div>
+  <nav aria-label="Main"><a href="football.html">Football</a><a href="meetings.html">Meetings</a></nav>
 </div></header>
 <main>
-<div class="hero"><div class="wrap">
-  <div class="copy">
-    <p class="eyebrow">Rulewise, LLC</p>
-    <h1>Tools for the people who apply the rules.</h1>
-    <p class="lead">Rulewise makes small, focused apps for game officials and meeting chairs: people who have to get the rule right, in the moment, with everyone watching.</p>
+<div class="door-hero"><div class="wrap">
+  <h1>Tools for the people who apply the rules.</h1>
+  <p class="lead">For football officials and for people who run meetings. Which one are you here for?</p>
+  <div class="doors">
+    <a class="door" href="football.html">
+      <div class="pic"><img src="nextdown-watch.webp" width="560" height="642" alt="NextDown on an Apple Watch"><img src="indicator.webp" width="674" height="900" alt="The football indicator on a wrist strap"></div>
+      <div class="txt"><h2>Football</h2><p>An Apple Watch app and a wrist indicator for officials.</p><span class="more">Go to Rulewise Football &rarr;</span></div>
+    </a>
+    <a class="door" href="meetings.html">
+      <div class="pic"><div class="orderly" aria-hidden="true"><div class="name"><svg class="om" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="13" fill="#24344b"/><rect x="12" y="34" width="32" height="7" rx="3.5" fill="#7487a3"/><rect x="16" y="24.5" width="28" height="7" rx="3.5" fill="#c8d2e0"/><rect x="20" y="15" width="24" height="7" rx="3.5" fill="#2dd4bf"/></svg><b>orderly</b></div><span class="steps"><span>Lay on the table</span><span>Previous question</span><span>Main motion</span></span></div></div>
+      <div class="txt"><h2>Meetings</h2><p>Orderly keeps track of motions and what is in order. Try the free Motion Map.</p><span class="more">Go to Rulewise Meetings &rarr;</span></div>
+    </a>
   </div>
 </div></div>
 
 <section><div class="wrap">
-  <h2>Our apps</h2>
-  <p class="intro">Each app does one job well and stays out of the way.</p>
-  <div class="apps">
-    <article class="app">
-      <span class="tag">Coming to the App Store</span>
-      <h3>NextDown by Rulewise</h3>
-      <p class="plat">Apple Watch</p>
-      <p>For football officials. Keeps the down, the line of scrimmage and the line to gain on your wrist between plays, with game and play clocks, penalty walk-offs, score, time-outs and the coin toss. Built by a working football official.</p>
-      <p class="go"><a class="textlink" href="football.html">See NextDown &rarr;</a></p>
-    </article>
-    <article class="app">
-      <span class="tag dev">In development</span>
-      <h3>Parliamentary procedure app</h3>
-      <p class="plat">iPhone</p>
-      <p>A quick reference for presiding officers and members: which motion is in order, what it needs to pass, and what comes next. More details soon.</p>
-      <p class="go"><a class="textlink" href="mailto:info@rulewise.co?subject=Parliamentary%20procedure%20app">Ask to hear when it launches &rarr;</a></p>
-    </article>
-  </div>
-</div></section>
-
-<section><div class="wrap">
   <div class="two">
     <div><h2>About Rulewise</h2><p>Rulewise, LLC is an independent company based in Washington, DC. Our apps are built by people who do the job themselves, so they are designed for real conditions: the clock running, the crowd watching, a room waiting for a ruling.</p></div>
-    <div><h2>Contact</h2><p>Questions, support and partnership inquiries: <a class="textlink" href="mailto:info@rulewise.co">info@rulewise.co</a>.</p><p>For help with NextDown, see <a class="textlink" href="support.html">Support</a>.</p></div>
+    <div><h2>Contact</h2><p>Questions, support and partnership inquiries: <a class="textlink" href="mailto:info@rulewise.co">info@rulewise.co</a>.</p><p>For help with the NextDown watch app, see <a class="textlink" href="support.html">Support</a>.</p></div>
   </div>
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div class="links"><a href="./">Home</a><a href="football.html">NextDown</a><a href="indicator.html">Football indicator</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></div>
+  <div class="links"><a href="index.html">Rulewise home</a><a href="football.html">Football</a><a href="meetings.html">Meetings</a></div>
   <p>&copy; 2026 Rulewise, LLC. All rights reserved. Washington, DC.</p>
   <p>Rulewise is an independent company. It is not affiliated with, sponsored by or endorsed by the National Federation of State High School Associations (NFHS) or any state association. Apple Watch is a trademark of Apple Inc.</p>
 </div></footer>

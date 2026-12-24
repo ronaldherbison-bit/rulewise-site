@@ -1,0 +1,248 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Orderly by Rulewise | Always know what is in order</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Orderly by Rulewise tracks motions as they are made and shows what is in order. Try the free Motion Map, or ask to test the meeting room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Space+Grotesk:wght@700&display=swap">
+<style>
+/* Rulewise, LLC. Layout: navy masthead and hero, light reading surface below, one gold accent. */
+:root {
+  --navy: #0f1b2d; --navy-2: #17273f; --rule: #24344b;
+  --paper: #f5f7fa; --card: #ffffff; --ink: #142033; --muted: #55637a; --hair: #d9dfe8;
+  --gold: #f2a93b; --gold-ink: #8a5a08; --amber: #ffbf33;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.narrow { max-width: 720px; }
+
+/* masthead */
+.mast { background: var(--navy); color: #fff; }
+.mast .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 16px; }
+.brand { display: inline-flex; flex-direction: column; text-decoration: none; color: #fff; }
+.brand b { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: .05em; line-height: 1; }
+.brand svg { display: block; width: 100%; height: 9px; margin-top: 3px; }
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: #c8d2e0; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--gold); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* hero */
+.hero { background: var(--navy); color: #fff; border-top: 1px solid var(--rule); }
+.hero .wrap { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; padding-block: 56px 64px; }
+.hero .copy { flex: 1 1 380px; min-width: 0; }
+.eyebrow { font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-size: 17px; margin: 0 0 10px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 64px); line-height: 1; letter-spacing: .01em; margin: 0 0 18px; text-wrap: balance; }
+.hero p.lead { font-size: 20px; color: #c8d2e0; max-width: 34em; margin: 0 0 26px; }
+.pill { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 6px; padding: 9px 16px; }
+.pill + .sub { display: block; margin-top: 10px; color: #9fb0c6; font-size: 15px; }
+
+/* sections */
+section { padding-block: 56px; }
+section + section { border-top: 1px solid var(--hair); }
+h2 { font-family: var(--display); font-weight: 800; font-size: 36px; line-height: 1.05; letter-spacing: .02em; margin: 0 0 8px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 23px; letter-spacing: .03em; margin: 0 0 6px; }
+.intro { color: var(--muted); max-width: 40em; margin: 0 0 28px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 36px; }
+.grid p { margin: 0; color: var(--muted); }
+.grid h3 { border-top: 3px solid var(--navy); padding-top: 12px; }
+.soon { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--hair); color: var(--muted); }
+.soon.also { margin-top: 12px; padding-top: 0; border-top: 0; }
+.soon span { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 4px; padding: 2px 9px; margin-right: 8px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; }
+.two p { color: var(--muted); margin: 0 0 12px; }
+.textlink { color: var(--gold-ink); font-weight: 600; }
+.note { background: var(--card); border: 1px solid var(--hair); border-left: 4px solid var(--gold); border-radius: 6px; padding: 16px 18px; color: var(--muted); font-size: 16px; }
+.note b { color: var(--ink); }
+
+/* document pages */
+.doc { padding-block: 48px 64px; }
+.doc h1 { color: var(--ink); font-size: clamp(36px, 6vw, 52px); }
+.doc h2 { font-size: 27px; margin-top: 36px; }
+.doc p, .doc li { color: #2c3a50; }
+.doc ul { padding-left: 22px; }
+.doc li { margin-bottom: 6px; }
+.dated { color: var(--muted); font-size: 15px; margin: -8px 0 28px; }
+.contact { background: var(--card); border: 1px solid var(--hair); border-radius: 8px; padding: 20px 22px; margin: 22px 0; }
+.contact .addr { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: .02em; user-select: all; overflow-wrap: anywhere; }
+dl.faq dt { font-weight: 600; margin-top: 20px; }
+dl.faq dd { margin: 4px 0 0; color: #2c3a50; }
+dl.faq dd ul { margin: 8px 0 0; }
+
+
+.apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.app { background: var(--card); border: 1px solid var(--hair); border-top: 4px solid var(--navy); border-radius: 8px; padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+.app .tag { align-self: flex-start; font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 4px; padding: 2px 9px; }
+.app .tag.dev { background: var(--hair); }
+.app h3 { margin: 4px 0 0; font-size: 27px; line-height: 1.1; }
+.app .plat { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 15px; color: var(--muted); }
+.app p { margin: 0; color: var(--muted); }
+.app .go { margin-top: auto; padding-top: 8px; }
+
+
+/* section label beside the logo */
+.lockup { display: inline-flex; align-items: flex-end; gap: 12px; }
+.lockup .area { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; padding-bottom: 12px; color: var(--gold); text-decoration: none; }
+.lead { text-wrap: pretty; }
+@media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
+
+
+/* front door */
+.door-hero { background: var(--navy); color: #fff; border-top: 1px solid var(--rule); }
+.door-hero .wrap { padding-block: 52px 64px; }
+.door-hero h1 { max-width: 15em; }
+.door-hero .lead { font-size: 20px; color: #c8d2e0; max-width: 34em; margin: 0 0 32px; }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.door { display: flex; flex-direction: column; background: var(--navy-2); border: 1px solid #34465f; border-radius: 10px; overflow: hidden; text-decoration: none; color: #fff; }
+.door:hover { border-color: var(--gold); }
+.door .pic { height: 270px; background: #1d3050; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px; }
+.door .pic img { display: block; height: 100%; width: auto; min-width: 0; object-fit: contain; }
+.door .txt { padding: 22px 24px 24px; }
+.door h2 { margin: 0 0 6px; }
+.door p { margin: 0; color: #c8d2e0; }
+.door .more { display: block; margin-top: 14px; font-weight: 600; color: var(--gold); }
+.steps { width: 100%; max-width: 270px; display: grid; gap: 8px; font-weight: 600; font-size: 16px; }
+.steps span { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 10px 14px; }
+.steps span:nth-child(2) { background: #0f766e; color: #fff; }
+.steps span:nth-child(n+3) { background: #34486a; color: #c8d2e0; }
+.orderly { width: 100%; max-width: 270px; }
+.orderly .name { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.orderly .om { width: 42px; height: 42px; } .orderly b { font-family: "Space Grotesk", var(--body); font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
+@media (max-width: 640px) {
+  .orderly .name { margin-bottom: 9px; } .orderly .om { width: 32px; height: 32px; } .orderly b { font-size: 27px; }
+  .door-hero .wrap { padding-block: 32px 40px; }
+  .door-hero .lead { font-size: 18px; margin-bottom: 24px; }
+  .doors { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .door .pic { height: 170px; padding: 14px; }
+  .door .txt { padding: 16px 18px 18px; }
+  .steps { gap: 6px; font-size: 14px; } .steps span { padding: 5px 12px; }
+}
+
+
+/* section label beside the logo */
+.lockup { display: inline-flex; align-items: flex-end; gap: 12px; }
+.lockup .area { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; padding-bottom: 12px; color: var(--gold); text-decoration: none; }
+.lead { text-wrap: pretty; }
+@media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
+
+
+/* meetings landing */
+.name { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.name .om { width: 58px; height: 58px; flex: none; }
+.name b { display: block; font-family: "Space Grotesk", var(--body); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -.02em; }
+.name span { color: #c8d2e0; font-size: 16px; }
+.example { flex: 0 1 380px; min-width: 0; margin: 0 auto; }
+.phone { width: 330px; max-width: 100%; margin: 0 auto; background: #05090f; border-radius: 46px; padding: 11px; box-shadow: 0 0 0 1px #46566d, 0 22px 44px rgba(0,0,0,.45); }
+.ui { background: var(--paper); color: var(--ink); border-radius: 36px; overflow: hidden; font-size: 16px; line-height: 1.3; }
+.ui .bar { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 10px; padding: 22px 18px 14px; font-family: var(--display); font-weight: 800; font-size: 25px; line-height: 1; }
+.ui .bar .om { width: 32px; height: 32px; }
+.ui .body { padding: 14px 14px 20px; }
+.ui .floor { background: var(--gold); color: var(--navy); border-radius: 8px; padding: 12px 14px 14px; margin: 12px 0; }
+.ui .floor small { display: block; font-size: 14px; font-weight: 600; }
+.ui .floor b { display: block; font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.1; margin: 2px 0; }
+.ui ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ui li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; border-radius: 8px; padding: 8px 12px; }
+.ui li b { font-weight: 600; } .ui li span { grid-row: 2; font-size: 14px; color: var(--muted); }
+.ui li i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-weight: 600; font-size: 14px; }
+.ui .up li { background: var(--card); border: 1px solid var(--hair); } .ui .up i { background: var(--navy); color: #fff; border-radius: 5px; padding: 3px 9px; }
+.ui .dn { gap: 0; } .ui .dn li { padding-block: 6px; color: var(--muted); border-radius: 0; } .ui .dn li + li { border-top: 1px solid var(--hair); } .ui .dn li b { font-weight: 500; } .ui .dn i { grid-row: 1; }
+.example figcaption { margin: 18px auto 0; max-width: 330px; font-size: 14px; line-height: 1.45; color: #9fb0c6; }
+
+/* demo */
+.btn { display: inline-block; font: 700 20px/1.3 var(--display); letter-spacing: .04em; color: var(--navy); background: var(--gold); border: 0; border-radius: 6px; padding: 10px 18px; text-decoration: none; cursor: pointer; } .btn:hover { background: var(--amber); }
+.btn.alt { background: none; color: #fff; box-shadow: inset 0 0 0 2px #46566d; } .btn.alt:hover { box-shadow: inset 0 0 0 2px var(--gold); background: none; }
+.hero .btn { margin: 0 6px 8px 0; } .intro.small { font-size: 15px; margin-bottom: 0; }
+.sub2 { display: block; margin-top: 4px; color: #9fb0c6; font-size: 16px; }
+.phone { display: block; } .phone .scr { border-radius: 36px; overflow: hidden; background: #f5f7fa; } .scr img { display: block; width: 100%; height: auto; } .scr img[hidden] { display: none; }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 640px; margin-bottom: 30px; }
+.tabs button { font: 700 21px/1.2 var(--display); color: var(--ink); background: var(--card); border: 1px solid var(--hair); border-radius: 6px; padding: 11px 4px; cursor: pointer; }
+.tabs button[aria-selected=true] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.tier { display: grid; grid-template-columns: minmax(0, 1fr) 352px; gap: 56px; align-items: start; } .tier[hidden] { display: none; }
+.tier .phone { width: 352px; } .tier .scr { height: 541px; }
+.who { font-size: 20px; margin: 0 0 4px; max-width: 30em; } .st { margin: 0 0 18px; color: var(--gold-ink); font-weight: 600; }
+.tier ol { list-style: none; margin: 0 0 20px; padding: 0; } .tier li { border-top: 1px solid var(--hair); }
+.tier li button { display: block; width: 100%; text-align: left; font: inherit; color: var(--muted); background: none; border: 0; border-left: 4px solid transparent; padding: 12px 14px; cursor: pointer; }
+.tier li b { display: block; color: var(--ink); font: 700 22px/1.2 var(--display); } .tier li button[aria-current] { background: var(--card); border-left-color: var(--gold); }
+@media (max-width: 800px) { .tabs { margin-bottom: 22px; } .tabs button { font-size: 18px; } .tier { grid-template-columns: minmax(0, 1fr); gap: 0; } .tier .side { display: contents; }
+  .who { order: 0; font-size: 18px; } .st { order: 1; } .tier .phone { order: 2; width: 100%; max-width: 330px; } .tier .scr { height: auto; aspect-ratio: 390 / 640; } .tier ol { order: 3; margin: 16px 0 12px; } .tier .next { order: 4; justify-self: start; }
+  .tier li { border: 0; } .tier li button { border-left-width: 4px; } .tier li button:not([aria-current]) { display: none; } }
+
+/* footer */
+footer { background: var(--navy); color: #9fb0c6; font-size: 15px; }
+footer .wrap { padding-block: 28px; display: flex; flex-direction: column; gap: 10px; }
+footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: #c8d2e0; }
+footer p { margin: 0; max-width: 60em; }
+@media (max-width: 520px) { body { font-size: 16px; } .hero .wrap { padding-block: 40px 48px; gap: 36px; } section { padding-block: 44px; } }
+</style>
+<div id="top"></div>
+<header class="mast"><div class="wrap">
+  <div class="lockup"><a class="brand" href="index.html" aria-label="Rulewise home"><b>RULEWISE</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="300" height="3" fill="#fff"/><path d="M1 2V18 M25 2V11 M50 2V11 M75 2V11 M100 2V18 M125 2V11 M175 2V11 M200 2V18 M225 2V11 M250 2V11 M275 2V11 M299 2V18" stroke="#fff" stroke-width="3" fill="none"/><path d="M150 2V20" stroke="#f2a93b" stroke-width="5" fill="none"/></svg></a><a class="area" href="meetings.html" aria-current="page">Meetings</a></div>
+  <nav aria-label="Main"><a href="motion-map.html">Motion Map</a><a href="football.html">Football</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+  <div class="copy">
+    <div class="name"><svg class="om" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="13" fill="#24344b"/><rect x="12" y="34" width="32" height="7" rx="3.5" fill="#7487a3"/><rect x="16" y="24.5" width="28" height="7" rx="3.5" fill="#c8d2e0"/><rect x="20" y="15" width="24" height="7" rx="3.5" fill="#2dd4bf"/></svg><div><b>orderly</b><span>by Rulewise</span></div></div>
+    <h1>Always know what is in order.</h1>
+    <p class="lead">As motions are made, Orderly keeps track of what is on the floor, what is voted on first, and what anyone may move next.</p>
+    <a class="btn" href="motion-map.html">Try the Motion Map</a> <a class="btn alt" href="#contact">Ask to be a tester</a><span class="sub2">The Motion Map is free, with no account.</span>
+  </div>
+  <figure class="example"><a href="motion-map.html" class="phone" aria-label="Open the Motion Map demo"><div class="scr"><img src="orderly-map.webp" width="595" height="1047" alt="Orderly during a meeting: an amendment is immediately pending on top of the main motion, with the motions that are in order now listed below"></div></a></figure>
+</div></div>
+
+<section id="demo"><div class="wrap">
+  <h2>See the rest of Orderly</h2>
+  <p class="intro">Pick a part, then tap through it. These are real screens with a made-up club.</p>
+  <div class="tabs" role="tablist" aria-label="Parts of Orderly"><button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Record</button><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false">Preside</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false">Assembly</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false">Elections</button></div>
+  <div class="tier" role="tabpanel" id="p0" aria-labelledby="t0">
+  <div class="side"><p class="who">For the secretary. Keep the record of what the group decides.</p><p class="st">Testers wanted.</p><ol><li><button type="button" aria-current="step"><b>Record each vote</b><span>The mover, the vote method and the vote required are on one screen.</span></button></li><li><button type="button"><b>Draft the minutes</b><span>Orderly drafts them from the motions you recorded. Export to Word or PDF.</span></button></li><li><button type="button"><b>Look up a decision</b><span>Every adopted motion is kept in one searchable list.</span></button></li><li><button type="button"><b>Keep the member list</b><span>Voting status and office for each member, with a spreadsheet export.</span></button></li></ol><button type="button" class="btn next">Next step</button></div>
+  <div class="phone"><div class="scr"><img src="orderly-record-1-vote.webp" width="585" height="960" alt="Record each vote: Orderly screen with sample data"><img src="orderly-record-2-minutes.webp" width="585" height="705" alt="Draft the minutes: Orderly screen with sample data" hidden><img src="orderly-record-3-decisions.webp" width="585" height="960" alt="Look up a decision: Orderly screen with sample data" hidden><img src="orderly-record-4-members.webp" width="585" height="960" alt="Keep the member list: Orderly screen with sample data" hidden></div></div>
+</div><div class="tier" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+  <div class="side"><p class="who">For the chair. Help with running the meeting as it happens.</p><p class="st">Testers wanted.</p><ol><li><button type="button" aria-current="step"><b>Know what to say</b><span>Orderly shows the words for each step, from stating the motion to the result.</span></button></li><li><button type="button"><b>Call on speakers</b><span>See who is waiting, for or against, and time each speech.</span></button></li><li><button type="button"><b>Put the question</b><span>Choose how to vote. Orderly shows the vote required and the quorum.</span></button></li></ol><button type="button" class="btn next">Next step</button></div>
+  <div class="phone"><div class="scr"><img src="orderly-preside-3-script.webp" width="585" height="960" alt="Know what to say: Orderly screen with sample data"><img src="orderly-preside-4-speakers.webp" width="585" height="960" alt="Call on speakers: Orderly screen with sample data" hidden><img src="orderly-preside-6-put.webp" width="585" height="960" alt="Put the question: Orderly screen with sample data" hidden></div></div>
+</div><div class="tier" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+  <div class="side"><p class="who">For every member, on their own phone.</p><p class="st">Coming soon.</p><ol><li><button type="button" aria-current="step"><b>Second a motion</b><span>Members see what is on the floor and can second it with one tap.</span></button></li><li><button type="button"><b>Ask to speak</b><span>Speak for or against, make a motion or raise a point of order.</span></button></li><li><button type="button"><b>Take the floor</b><span>The phone says when the chair has recognized you.</span></button></li><li><button type="button"><b>Vote</b><span>Vote from your seat, including by secret ballot.</span></button></li><li><button type="button"><b>Know it was cast</b><span>A secret ballot is saved without your name.</span></button></li></ol><button type="button" class="btn next">Next step</button></div>
+  <div class="phone"><div class="scr"><img src="orderly-preside-1-m-second.webp" width="585" height="960" alt="Second a motion: Orderly screen with sample data"><img src="orderly-preside-2-m-seek.webp" width="585" height="960" alt="Ask to speak: Orderly screen with sample data" hidden><img src="orderly-preside-5-m-floor.webp" width="585" height="960" alt="Take the floor: Orderly screen with sample data" hidden><img src="orderly-preside-7-m-vote.webp" width="585" height="960" alt="Vote: Orderly screen with sample data" hidden><img src="orderly-preside-8-m-voted.webp" width="585" height="960" alt="Know it was cast: Orderly screen with sample data" hidden></div></div>
+</div><div class="tier" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+  <div class="side"><p class="who">For voting between meetings, by secret online ballot.</p><p class="st">Coming soon.</p><ol><li><button type="button" aria-current="step"><b>Set up the ballot</b><span>Add offices, candidates and yes/no questions.</span></button></li><li><button type="button"><b>Vote from a link</b><span>Each voter gets a personal link. There is no app to install.</span></button></li><li><button type="button"><b>Keep the receipt</b><span>A code lets each voter check that their ballot was counted.</span></button></li><li><button type="button"><b>See the results</b><span>Orderly counts the ballots and says who is elected.</span></button></li></ol><button type="button" class="btn next">Next step</button></div>
+  <div class="phone"><div class="scr"><img src="orderly-elect-1-setup.webp" width="585" height="960" alt="Set up the ballot: Orderly screen with sample data"><img src="orderly-elect-2-ballot.webp" width="585" height="960" alt="Vote from a link: Orderly screen with sample data" hidden><img src="orderly-elect-3-receipt.webp" width="585" height="450" alt="Keep the receipt: Orderly screen with sample data" hidden><img src="orderly-elect-4-results.webp" width="585" height="630" alt="See the results: Orderly screen with sample data" hidden></div></div>
+</div>
+</div></section>
+
+
+<section id="built-by"><div class="wrap">
+  <h2>Built by a Parliamentarian</h2>
+  <p class="intro" style="margin-bottom:14px">Orderly is built by Ron Herbison, who holds the Professional Registered Parliamentarian (PRP) credential, the highest a member of the National Association of Parliamentarians can earn. When something is not in order, Orderly says why in plain English.</p>
+  <p class="intro small">PRP is a personal credential. Orderly is not affiliated with or endorsed by the National Association of Parliamentarians.</p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Ask to be a tester</h2>
+  <p class="intro">Orderly is opening to a small group first. Testers use the meeting room free: the chair's script, motions and votes, and the minutes.</p>
+  <a class="btn" href="https://orderly-motion-hub.base44.app/#ask-to-test">Ask to be a tester</a>
+  <p class="intro small" style="margin-top:18px">Questions? Email <a class="textlink" href="mailto:info@rulewise.co?subject=Orderly">info@rulewise.co</a>. Orderly is a guide, not a ruling. Your chair, your parliamentarian and your own bylaws come first.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="index.html">Rulewise home</a><a href="football.html">Football</a><a href="meetings.html">Meetings</a></div>
+  <p>&copy; 2026 Rulewise, LLC. All rights reserved. Washington, DC.</p>
+</div></footer>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  function pick(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById('p'+k).hidden=!on});if(focus)tabs[i].focus()}
+  tabs.forEach(function(t,i){t.onclick=function(){pick(i)};t.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick((i+d+tabs.length)%tabs.length,true)}}});
+  document.querySelectorAll('.tier').forEach(function(p){
+    var b=[].slice.call(p.querySelectorAll('li button')),im=p.querySelectorAll('.scr img'),n=p.querySelector('.next'),at=0;
+    function go(j){at=j;b.forEach(function(x,k){k===j?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current');im[k].hidden=k!==j});n.textContent=j===b.length-1?'Start again':'Next step ('+(j+2)+' of '+b.length+')'}
+    b.forEach(function(x,j){x.onclick=function(){go(j)}});n.onclick=function(){go((at+1)%b.length)};go(0);
+  });
+  pick(0);
+})();
+</script>
+</body></html>
