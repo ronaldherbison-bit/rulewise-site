@@ -1,0 +1,134 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>About and contact | Rulewise</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Rulewise, LLC is an independent company based in Washington, DC. Who is behind it and how to get in touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Space+Grotesk:wght@700&display=swap">
+<style>
+/* Rulewise, LLC. Layout: navy masthead and hero, light reading surface below, one gold accent. */
+:root {
+  --navy: #0f1b2d; --navy-2: #17273f; --rule: #24344b;
+  --paper: #f5f7fa; --card: #ffffff; --ink: #142033; --muted: #55637a; --hair: #d9dfe8;
+  --gold: #f2a93b; --gold-ink: #8a5a08; --amber: #ffbf33;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.narrow { max-width: 720px; }
+
+/* masthead */
+.mast { background: var(--navy); color: #fff; }
+.mast .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 16px; }
+.brand { display: inline-flex; flex-direction: column; text-decoration: none; color: #fff; }
+.brand b { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: .05em; line-height: 1; }
+.brand svg { display: block; width: 100%; height: 9px; margin-top: 3px; }
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: #c8d2e0; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--gold); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* hero */
+.hero { background: var(--navy); color: #fff; border-top: 1px solid var(--rule); }
+.hero .wrap { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; padding-block: 56px 64px; }
+.hero .copy { flex: 1 1 380px; min-width: 0; }
+.eyebrow { font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-size: 17px; margin: 0 0 10px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 64px); line-height: 1; letter-spacing: .01em; margin: 0 0 18px; text-wrap: balance; }
+.hero p.lead { font-size: 20px; color: #c8d2e0; max-width: 34em; margin: 0 0 26px; }
+.pill { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 6px; padding: 9px 16px; }
+.pill + .sub { display: block; margin-top: 10px; color: #9fb0c6; font-size: 15px; }
+
+/* sections */
+section { padding-block: 56px; }
+section + section { border-top: 1px solid var(--hair); }
+h2 { font-family: var(--display); font-weight: 800; font-size: 36px; line-height: 1.05; letter-spacing: .02em; margin: 0 0 8px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 23px; letter-spacing: .03em; margin: 0 0 6px; }
+.intro { color: var(--muted); max-width: 40em; margin: 0 0 28px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 36px; }
+.grid p { margin: 0; color: var(--muted); }
+.grid h3 { border-top: 3px solid var(--navy); padding-top: 12px; }
+.soon { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--hair); color: var(--muted); }
+.soon.also { margin-top: 12px; padding-top: 0; border-top: 0; }
+.soon span { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 4px; padding: 2px 9px; margin-right: 8px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; }
+.two p { color: var(--muted); margin: 0 0 12px; }
+.textlink { color: var(--gold-ink); font-weight: 600; }
+.note { background: var(--card); border: 1px solid var(--hair); border-left: 4px solid var(--gold); border-radius: 6px; padding: 16px 18px; color: var(--muted); font-size: 16px; }
+.note b { color: var(--ink); }
+
+/* document pages */
+.doc { padding-block: 48px 64px; }
+.doc h1 { color: var(--ink); font-size: clamp(36px, 6vw, 52px); }
+.doc h2 { font-size: 27px; margin-top: 36px; }
+.doc p, .doc li { color: #2c3a50; }
+.doc ul { padding-left: 22px; }
+.doc li { margin-bottom: 6px; }
+.dated { color: var(--muted); font-size: 15px; margin: -8px 0 28px; }
+.contact { background: var(--card); border: 1px solid var(--hair); border-radius: 8px; padding: 20px 22px; margin: 22px 0; }
+.contact .addr { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: .02em; user-select: all; overflow-wrap: anywhere; }
+dl.faq dt { font-weight: 600; margin-top: 20px; }
+dl.faq dd { margin: 4px 0 0; color: #2c3a50; }
+dl.faq dd ul { margin: 8px 0 0; }
+
+
+.apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.app { background: var(--card); border: 1px solid var(--hair); border-top: 4px solid var(--navy); border-radius: 8px; padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+.app .tag { align-self: flex-start; font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 4px; padding: 2px 9px; }
+.app .tag.dev { background: var(--hair); }
+.app h3 { margin: 4px 0 0; font-size: 27px; line-height: 1.1; }
+.app .plat { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 15px; color: var(--muted); }
+.app p { margin: 0; color: var(--muted); }
+.app .go { margin-top: auto; padding-top: 8px; }
+
+
+/* section label beside the logo */
+.lockup { display: inline-flex; align-items: flex-end; gap: 12px; }
+.lockup .area { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1; padding-bottom: 12px; color: var(--gold); text-decoration: none; }
+.lead { text-wrap: pretty; }
+@media (max-width: 520px) { nav { gap: 6px 16px; } nav a { font-size: 17px; } }
+.pill { background: none; color: var(--gold); box-shadow: inset 0 0 0 1px #6b6249; }
+
+
+/* services */
+.btn { display: inline-block; font: 700 20px/1.3 var(--display); letter-spacing: .04em; color: var(--navy); background: var(--gold); border-radius: 6px; padding: 10px 18px; text-decoration: none; } .btn:hover { background: var(--amber); }
+.eyebrow { font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-size: 17px; margin: 0 0 10px; }
+.intro.small { font-size: 15px; margin-bottom: 0; }
+
+/* footer */
+footer { background: var(--navy); color: #9fb0c6; font-size: 15px; }
+footer .wrap { padding-block: 28px; display: flex; flex-direction: column; gap: 10px; }
+footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: #c8d2e0; }
+footer p { margin: 0; max-width: 60em; }
+@media (max-width: 520px) { body { font-size: 16px; } .hero .wrap { padding-block: 40px 48px; gap: 36px; } section { padding-block: 44px; } }
+</style>
+<link rel="stylesheet" href="site.css">
+<div id="top"></div>
+<header class="mast site"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Rulewise home"><b>RULEWISE</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="300" height="3" fill="#fff"/><path d="M1 2V18 M25 2V11 M50 2V11 M75 2V11 M100 2V18 M125 2V11 M175 2V11 M200 2V18 M225 2V11 M250 2V11 M275 2V11 M299 2V18" stroke="#fff" stroke-width="3" fill="none"/><path d="M150 2V20" stroke="#f2a93b" stroke-width="5" fill="none"/></svg></a>
+  <nav aria-label="Main"><a href="meetings-and-bylaws.html">Meetings &amp; Bylaws</a><a href="football.html">Officiating</a><a href="about.html" aria-current="page">About</a><a href="about.html#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap"><div class="copy">
+    <h1>About Rulewise</h1>
+    <p class="lead">Rulewise, LLC is an independent company based in Washington, DC. Our apps are built by people who do the job themselves, so they are designed for real conditions: the clock running, the crowd watching, a room waiting for a ruling.</p>
+</div></div></div>
+<section id="ron"><div class="wrap">
+  <h2>About Ron</h2>
+  <p class="intro" style="margin-bottom:14px">Ron Herbison holds the Professional Registered Parliamentarian credential, the highest a member of the National Association of Parliamentarians can earn. Ron is also a member of the American Institute of Parliamentarians and the American Society of Association Executives.</p>
+  <p class="intro small">These organizations do not endorse Rulewise or its services.</p>
+</div></section>
+<section id="contact"><div class="wrap"><h2>Contact</h2>
+  <p class="intro">Everything goes to one address: <a class="textlink" href="mailto:info@rulewise.co">info@rulewise.co</a>. Say what you are writing about.</p>
+  <p class="intro">Need help with the watch app? See <a class="textlink" href="support.html">NextDown support</a>.</p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols"><div><b><a href="meetings-and-bylaws.html">Meetings &amp; Bylaws</a></b><a href="orderly.html">Orderly</a><a href="better-bylaws.html">Better Bylaws</a><a href="parliamentarian-services.html">Parliamentarian Services</a></div><div><b><a href="football.html">Officiating</a></b><a href="nextdown.html">NextDown</a><a href="indicator.html">Football indicator</a><a href="support.html">NextDown support</a></div><div><b><a href="index.html">Rulewise</a></b><a href="about.html" aria-current="page">About</a><a href="about.html#contact">Contact</a><a href="privacy.html">Privacy policy</a></div></div>
+  <p>&copy; 2026 Rulewise, LLC. All rights reserved. Washington, DC.</p>
+  <p>Rulewise is an independent company. It is not affiliated with, sponsored by or endorsed by the National Federation of State High School Associations (NFHS) or any state association. Apple Watch is a trademark of Apple Inc.</p>
+</div></footer>
+</body></html>
